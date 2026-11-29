@@ -33,6 +33,16 @@ export const site: SiteContent = {
   timeline: [
     {
       year: "2026",
+      when: "Nov 2026 — Now",
+      title: "Google Developers Group On Campus",
+      org: "SIMATS · Member, on-site",
+      points: [
+        "Technical skill development: gaining practical knowledge of Google technologies, development tools and emerging technologies through workshops and hands-on sessions.",
+        "Professional networking: connecting with developers, industry experts and like-minded students to build industry connections and explore future career opportunities.",
+      ],
+    },
+    {
+      year: "2026",
       when: "Oct 2026 — Now",
       title: "Independent freelancer",
       org: "Working for myself, remote-first",
