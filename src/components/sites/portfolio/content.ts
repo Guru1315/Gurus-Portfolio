@@ -43,16 +43,6 @@ export const site: SiteContent = {
     },
     {
       year: "2026",
-      when: "Oct 2026 — Now",
-      title: "Independent freelancer",
-      org: "Working for myself, remote-first",
-      points: [
-        "Websites, iOS apps, interfaces and brand creatives, carried from the first sketch to launch.",
-        "Working directly with clients, wherever they are.",
-      ],
-    },
-    {
-      year: "2026",
       when: "Sep 2026 — Oct 2026",
       title: "Artificial Intelligence intern",
       org: "Incode Vision, online",
