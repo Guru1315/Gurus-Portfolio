@@ -141,7 +141,7 @@ export const ROOMS: RoomInfo[] = [
   {
     slug: "web-developer",
     title: "Web Development",
-    seoTitle: "Freelance Web Developer",
+    seoTitle: "Web Developer",
     colour: "#22304a",
     device: "monitor",
     blurb:
@@ -206,7 +206,7 @@ export const ROOMS: RoomInfo[] = [
   {
     slug: "app-developer",
     title: "AI Project Development",
-    seoTitle: "Freelance AI Developer",
+    seoTitle: "AI Developer",
     colour: "#4a3540",
     device: "phone",
     blurb:
@@ -411,7 +411,7 @@ export const ROOMS: RoomInfo[] = [
   {
     slug: "ui-ux-designer",
     title: "UI/UX Design",
-    seoTitle: "Freelance UI/UX Designer",
+    seoTitle: "UI/UX Designer",
     colour: "#7a8670",
     device: "monitor",
     blurb:
@@ -467,7 +467,7 @@ export const ROOMS: RoomInfo[] = [
   {
     slug: "graphic-designer",
     title: "Graphic Design",
-    seoTitle: "Freelance Graphic Designer",
+    seoTitle: "Graphic Designer",
     colour: "#a4552c",
     device: "line",
     blurb:

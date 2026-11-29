@@ -89,7 +89,6 @@ export function portfolioMarkup(c: SiteContent): string {
           <li><a class="chip social__a" href="https://github.com/Guru1315" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></li>
           <li><a class="chip social__a" href="https://www.linkedin.com/in/guru-charan-m-436b26435" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li>
         </ul>
-        <p class="eyebrow rv" style="--d:200ms">Independent Freelancer</p>
         <h1 class="h1">
           <span class="sr-only">Hi, I'm ${esc(c.firstName)}. I am a graphic designer, UI/UX designer and developer.</span>
           <span aria-hidden="true">
@@ -278,7 +277,7 @@ ${c.timeline.map(chapter).join("\n")}
   <div class="sf__in">
     <p class="sf__eye"><i></i>Available for new work</p>
     <h2 class="sf__h" id="sfTitle">Need something built?<span>Let's make it happen.</span></h2>
-    <p class="sf__p">I'm available for freelance work: websites, apps, interfaces and visual content. Tell me what you need and I'll get back to you within a day.</p>
+    <p class="sf__p">I'm available for work: websites, apps, interfaces and visual content. Tell me what you need and I'll get back to you within a day.</p>
     <div class="sf__cta">
       <button class="sf__btn" data-contact>Hire me <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
       <button class="sf__ghost" data-go="works">See my work</button>

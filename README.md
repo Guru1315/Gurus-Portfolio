@@ -17,7 +17,7 @@ Web development, AI projects, machine learning, UI/UX and graphic design, each b
 
 <br/><br/>
 
-<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: a black-and-white portrait beside 'Hi, I'm Guru. I am a AI Developer' on a flip calendar, with Hire me, See my work and Download CV buttons"/></a>
+<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: a black-and-white portrait beside 'Hi, I'm Guru. I am a…' and a flip calendar of roles, with Hire me, See my work and Download CV buttons"/></a>
 
 </div>
 
@@ -43,7 +43,7 @@ Five doors, one per skill. Hover and a door cracks open; click and it swings ope
 Each project sits on a device mock-up (laptop, phone or monitor) with a short write-up, tags and, where it's live, a link to visit it.
 
 ### 🕰️ My story
-"Let's go back in time": a scrolling timeline, from today back to the start, covering freelance work, my AI internship at Incode Vision, earlier roles, study and cricket.
+"Let's go back in time": a scrolling timeline, from today back to the start, covering Google Developers Group On Campus, my AI internship at Incode Vision, earlier roles, study and cricket.
 
 ### 🃏 3D ability card
 A collectible-style card of my skills at [`/ability-card`](https://www.gurucharan.me/ability-card), rendered in WebGL with Three.js. Hover to tilt it, drag to rotate it, double-click to flip it. On devices that can't run it smoothly, a lighter CSS version of the card is shown instead.
@@ -70,7 +70,7 @@ A four-question flow (what you need, who you are, when, and how to reach you) th
 <td><img src="docs/readme/ml.jpg" alt="The ML Development room showing the Insurance Cost Predictor with an R² of 0.87"/></td>
 </tr>
 <tr>
-<td><img src="docs/readme/story.jpg" alt="My story: a timeline starting at 2026 with the Artificial Intelligence intern role"/></td>
+<td><img src="docs/readme/story.jpg" alt="My story: a timeline starting at 2026 with Google Developers Group On Campus"/></td>
 <td align="center"><img src="docs/readme/card.jpg" width="62%" alt="The 3D ability card: Guru Charan in a maroon suit, with Web Development 90, UI/UX Design 85, ML Development 85 and AI Development 75"/></td>
 </tr>
 </table>

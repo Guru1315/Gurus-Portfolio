@@ -29,7 +29,7 @@ export const site: SiteContent = {
   url: "https://www.gurucharan.me",
   title: "Guru Charan — Web, AI & ML Developer · UI/UX Designer",
   description:
-    "Guru Charan is a freelance web, AI and ML developer and UI/UX designer: 3D websites, AI agents and RAG apps, machine-learning models and brand design, built end to end.",
+    "Guru Charan is a web, AI and ML developer and UI/UX designer: 3D websites, AI agents and RAG apps, machine-learning models and brand design, built end to end.",
   timeline: [
     {
       year: "2026",

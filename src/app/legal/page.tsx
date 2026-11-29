@@ -47,7 +47,7 @@ export default function LegalPage() {
 
       <h3>Who is responsible</h3>
       <p>
-        {site.name}, an independent freelancer based in India. You can reach me at{" "}
+        {site.name}, based in India. You can reach me at{" "}
         <MailLink user={mailUser} domain={mailDomain}>
           my email address
         </MailLink>{" "}

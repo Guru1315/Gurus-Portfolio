@@ -388,7 +388,7 @@ html[data-mode="dark"] .story__amb::after{display:none}
   background:radial-gradient(46% 54% at var(--p1),rgba(var(--c1),calc(.34 * var(--aa))),transparent 74%),radial-gradient(42% 48% at var(--p2),rgba(var(--c2),calc(.26 * var(--aa))),transparent 74%);
   animation:ambDrift 24s ease-in-out infinite alternate;animation-play-state:paused}
 /* light mode: the colours as soft light on paper; dark mode: the doors' own deeper colours glowing in the dark */
-.story__amb i:nth-child(1){--c1:226,122,58;--c2:92,132,202}     /* independent freelancer: everything, warm */
+.story__amb i:nth-child(1){--c1:226,122,58;--c2:92,132,202}     /* first chapter: warm */
 .story__amb i:nth-child(2){--c1:226,122,58;--c2:206,138,150}    /* graphic designer */
 .story__amb i:nth-child(3){--c1:132,174,104;--c2:92,132,202}    /* UI/UX designer */
 .story__amb i:nth-child(4){--c1:178,106,148;--c2:226,122,58}    /* graphic design intern */
