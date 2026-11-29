@@ -4,37 +4,53 @@
 <meta charset="utf-8">
 <title>Guru Charan — Résumé</title>
 <style>
-  /* A classic engineering résumé: one page, black on white, serif type, ruled small-caps headings,
-     right-aligned dates, and one-line bullets that each say what was built, how, and what it achieved. */
+  @font-face { font-family: Onest; src: url("../../public/sites/portfolio/fonts/onest-latin.woff2") format("woff2"); font-weight: 100 900; }
   @page { size: A4; margin: 0; }
+  :root { --ink: #161414; --text: #2E2929; --muted: #6A6262; --line: #DCD4D0; --accent: #8C2A3C; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font-family: Cambria, Georgia, "Times New Roman", serif; color: #111; font-size: 9.85pt; line-height: 1.27;
-         -webkit-print-color-adjust: exact; print-color-adjust: exact; font-kerning: normal; }
+  body { font-family: Onest, "Segoe UI", Arial, sans-serif; color: var(--text); font-size: 8.35pt; line-height: 1.34;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; text-decoration: none; }
-  .page { width: 210mm; height: 297mm; padding: 11mm 14mm 9mm; background: #fff; overflow: hidden; }
+  .page { width: 210mm; height: 297mm; padding: 10mm 13mm 8mm; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
 
-  header { text-align: center; }
-  h1 { margin: 0; font-size: 24pt; font-weight: 700; letter-spacing: .01em; font-variant: small-caps; line-height: 1; }
-  .uni { margin-top: 1.5mm; font-size: 10.2pt; }
-  .contact { margin-top: .9mm; font-size: 9.4pt; }
-  .contact span + span::before { content: "|"; margin: 0 2.2mm; color: #555; }
-  .contact a, .link { text-decoration: underline; text-decoration-color: #9a9a9a; text-underline-offset: .5mm; }
+  /* header */
+  header { padding-bottom: 3mm; border-bottom: .5mm solid var(--ink); }
+  h1 { margin: 0; font-size: 23pt; line-height: 1; font-weight: 750; letter-spacing: -.025em; color: var(--ink); }
+  .role { margin-top: 1.5mm; font-size: 10.5pt; font-weight: 650; color: var(--accent); letter-spacing: -.005em; }
+  .contact { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 0 4mm; font-size: 8pt; color: var(--muted); }
+  .contact span + span::before { content: "|"; margin-right: 4mm; color: #C9BFBB; }
+  .contact a { color: var(--ink); }
 
-  section { margin-top: 3.4mm; }
-  h2 { margin: 0 0 1.2mm; padding-bottom: .4mm; font-size: 11.4pt; font-weight: 700; font-variant: small-caps; letter-spacing: .03em;
-       border-bottom: .3mm solid #111; }
+  /* sections */
+  section { margin-top: 2.7mm; }
+  h2 { margin: 0 0 1.6mm; padding-bottom: .8mm; font-size: 8.6pt; font-weight: 750; letter-spacing: .12em; text-transform: uppercase;
+       color: var(--accent); border-bottom: .25mm solid var(--line); }
+  p { margin: 0; }
+  .summary { color: var(--text); }
 
-  .item + .item { margin-top: 2.2mm; }
-  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-  .row b { font-weight: 700; }
-  .row .r { flex: none; text-align: right; }
-  .row.sub { font-style: italic; font-size: 9.4pt; }
-  .tech { font-style: italic; }
-  ul { margin: .4mm 0 0; padding-left: 5mm; }
-  li { margin: .25mm 0; padding-left: .4mm; }
+  /* entries (experience, projects, education) */
+  .entry + .entry { margin-top: 1.8mm; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .head h3 { margin: 0; font-size: 9pt; font-weight: 700; color: var(--ink); letter-spacing: -.005em; }
+  .head h3 .org { font-weight: 500; color: var(--text); }
+  .head .when { flex: none; font-size: 7.9pt; font-weight: 600; color: var(--muted); }
+  .stack { font-size: 7.8pt; color: var(--muted); }
+  ul { margin: .7mm 0 0; padding-left: 3.6mm; }
+  li { margin: .25mm 0; padding-left: .6mm; }
+  li::marker { color: var(--accent); }
 
-  .skills p { margin: .35mm 0; }
+  /* STAR: one paragraph with inline labels */
+  .sr { margin-top: .5mm; }
+  .sr i { font-style: normal; font-size: 7.1pt; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-right: .6mm; }
+  .sr b { color: var(--ink); font-weight: 650; }
+  h2 small { float: right; font-size: 7pt; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--muted); }
+  a.out { color: var(--ink); border-bottom: .2mm solid #CDBFBB; }
+
+  /* skills */
+  .skills { margin: 0; display: grid; grid-template-columns: 25mm 1fr; row-gap: .8mm; column-gap: 2mm; }
+  .skills dt { font-weight: 700; color: var(--ink); }
+  .skills dd { margin: 0; }
 </style>
 </head>
 <body>
@@ -42,121 +58,99 @@
 
   <header>
     <h1>Guru Charan</h1>
-    <div class="uni">Saveetha School of Engineering, Chennai, Tamil Nadu, India</div>
+    <div class="role">Saveetha School of Engineering, Chennai, Tamil Nadu, India</div>
     <div class="contact">
       <span><a href="mailto:gurumurugan291@gmail.com">gurumurugan291@gmail.com</a></span>
       <span><a href="https://www.gurucharan.me">gurucharan.me</a></span>
       <span><a href="https://www.gurucharan.me/go/github">github.com/Guru1315</a></span>
-      <span><a href="https://www.gurucharan.me/go/linkedin">linkedin.com/in/guru-charan-m-436b26435</a></span>
+      <span><a href="https://www.gurucharan.me/go/linkedin">LinkedIn</a></span>
     </div>
   </header>
 
   <section>
-    <h2>Education</h2>
-    <div class="item">
-      <div class="row"><b>Saveetha University (SIMATS), Saveetha School of Engineering</b><span class="r">Chennai, India</span></div>
-      <div class="row sub"><span>Bachelor of Technology in Artificial Intelligence</span><span class="r">Aug 2024 – 2028 (expected)</span></div>
-    </div>
-    <div class="item">
-      <div class="row"><b>Shepherds Matriculation Higher Secondary School</b><span class="r">Tirupattur, India</span></div>
-      <div class="row sub"><span>Higher Secondary (Class XII), Biology–Mathematics</span><span class="r">Jun 2022 – Mar 2024</span></div>
-    </div>
+    <h2>Summary</h2>
+    <p class="summary">B.Tech AI student who builds RAG applications, multi-agent AI systems and machine-learning models end to end, from data and model choice to a polished, working interface, across Python, LLM frameworks and full-stack web.</p>
   </section>
 
   <section>
     <h2>Experience</h2>
-    <div class="item">
-      <div class="row"><b>Incode Vision</b><span class="r">Sep 2026 – Oct 2026</span></div>
-      <div class="row sub"><span>Artificial Intelligence Intern</span><span class="r">Remote</span></div>
+    <div class="entry">
+      <div class="head"><h3>Member <span class="org">· Google Developers Group On Campus, SIMATS (on-site)</span></h3><span class="when">Nov 2026 — Present</span></div>
       <ul>
-        <li>Developed Gemini-powered AI chatbots in Python, applying prompt engineering and LLM integration to real use cases.</li>
-        <li>Worked across the generative-AI workflow, from prompt design and evaluation to integrating models into applications.</li>
+        <li>Hands-on workshops on Google technologies and developer tools; networking with developers, industry experts and peers.</li>
       </ul>
     </div>
-    <div class="item">
-      <div class="row"><b>Saveetha School of Engineering</b><span class="r">Jan 2026 – Jun 2026</span></div>
-      <div class="row sub"><span>Web Developer</span><span class="r">Chennai, India</span></div>
+    <div class="entry">
+      <div class="head"><h3>Artificial Intelligence Intern <span class="org">· Incode Vision (online)</span></h3><span class="when">Sep 2026 — Oct 2026</span></div>
       <ul>
-        <li>Built and deployed responsive React and Next.js sites for college events and hackathons as a team on GitHub.</li>
+        <li>Developed Gemini-powered AI chatbots in Python, applying prompt engineering and model integration to real-world problems.</li>
       </ul>
     </div>
-    <div class="item">
-      <div class="row"><b>Quicko Pvt Ltd</b><span class="r">Sep 2025 – Dec 2025</span></div>
-      <div class="row sub"><span>UI/UX Designer</span><span class="r">Chennai, India</span></div>
+    <div class="entry">
+      <div class="head"><h3>Web Developer <span class="org">· Saveetha School of Engineering, Chennai</span></h3><span class="when">Jan 2026 — Jun 2026</span></div>
       <ul>
-        <li>Designed usability-focused web interfaces in Figma and shipped interactive financial tools and pages in Framer.</li>
+        <li>Built and deployed responsive React and Next.js sites for college events, hackathons and symposiums as a team on GitHub.</li>
       </ul>
     </div>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
-    <div class="item">
-      <div class="row"><span><b>DocuMind AI</b> | <span class="tech">Next.js, Supabase, pgvector, Gemini</span></span><span class="r">RAG application</span></div>
+    <div class="entry">
+      <div class="head"><h3>UI/UX Designer <span class="org">· Quicko Pvt Ltd, Chennai</span></h3><span class="when">Sep 2025 — Dec 2025</span></div>
       <ul>
-        <li>Built a private RAG assistant that answers only from a user's own documents, citing the source passage for every answer.</li>
-        <li>Implemented Google sign-in, per-user knowledge bases, pgvector search and Gemini answers that flag missing answers.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <div class="row"><span><b>Voice Support Agent</b> | <span class="tech">OpenAI Agents SDK, Firecrawl, Qdrant, TTS</span></span><span class="r">AI agent</span></div>
-      <ul>
-        <li>Built an agent that learns any documentation site and answers aloud in a selectable voice, listing source pages to verify.</li>
-        <li>Crawled sites with Firecrawl, indexed them in Qdrant for semantic search, and orchestrated it with Agents SDK.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <div class="row"><span><b>Develop Team</b> | <span class="tech">Flowise, n8n, Supabase</span></span><span class="r">Multi-agent system</span></div>
-      <ul>
-        <li>Automated spec-to-tested-code delivery: one feature request yields a spec, design, code and tests from cooperating agents.</li>
-        <li>Orchestrated PM, architect, developer and tester agents under a supervisor that loops fixes until the tests pass.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <div class="row"><span><b>Income Prediction</b> | <span class="tech">Python, scikit-learn, XGBoost</span></span><span class="r">Machine learning</span></div>
-      <ul>
-        <li>Achieved <b>0.92 ROC-AUC and 87% accuracy</b> predicting &gt;$50K income on 32,561 census records, beating baselines.</li>
-        <li>Implemented gradient boosting from scratch, tuned it with early stopping and validated it across demographic groups.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <div class="row"><span><b>Immersive 3D Brand Websites</b> | <span class="tech">Three.js, WebGL, JavaScript</span></span><span class="r"><a class="link" href="https://www.gurucharan.me/go/perfume">Écorce Parfums</a>, <a class="link" href="https://www.gurucharan.me/go/lays">Lay's</a>, <a class="link" href="https://www.gurucharan.me/go/movade">Movade</a></span></div>
-      <ul>
-        <li>Shipped three live, responsive campaign sites where an interactive 3D product is the centrepiece of the brand experience.</li>
-        <li>Built scroll-driven Three.js scenes: bottles orbiting a fragrance wheel, a chip bag turning on scroll and a rainforest hero.</li>
-      </ul>
-    </div>
-    <div class="item">
-      <div class="row"><span><b>Machine Learning Portfolio</b> | <span class="tech">11 algorithms, each on a real dataset</span></span><span class="r"><a class="link" href="https://www.gurucharan.me/go/ml">GitHub</a></span></div>
-      <ul>
-        <li>Raised insurance-cost <b>R² from 0.78 to 0.87</b> and cut mean error from $4,181 to $2,755 through feature engineering.</li>
-        <li>Reached <b>0.97 ROC-AUC</b> with k-NN from scratch, <b>97.8%</b> with 5 PCA components, <b>0.85 ROC-AUC</b> on churn.</li>
+        <li>Designed web interfaces in Figma for usability and clarity, and built interactive financial tools and no-code pages in Framer.</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2>Technical Skills</h2>
-    <div class="skills">
-      <p><b>AI &amp; LLMs:</b> Agentic AI, RAG, LLMs, LLMOps, Fine-tuning (basics), LangChain, LangGraph, Claude Agent SDK, MCP, PyTorch</p>
-      <p><b>Machine Learning:</b> scikit-learn, XGBoost, Keras, pandas, NumPy, model evaluation</p>
-      <p><b>Languages:</b> Python, JavaScript, TypeScript, C++, Rust, SQL, HTML</p>
-      <p><b>Frameworks:</b> React, Next.js, Node.js, FastAPI, Three.js, Hugging Face</p>
-      <p><b>Tools &amp; Data:</b> Git, GitHub, Docker, Kubernetes, MongoDB, PostgreSQL, Blender, Higgsfield, Excel</p>
+    <h2>Projects <small>Situation · Task · Action · Result</small></h2>
+
+    <div class="entry">
+      <div class="head"><h3>DocuMind AI <span class="org">· RAG document assistant</span></h3><span class="stack">Next.js · Supabase · pgvector · Gemini</span></div>
+      <p class="sr"><i>Situation</i> Generic chatbots can't be trusted with private files.&ensp;<i>Task</i> Answer only from the user's own documents.&ensp;<i>Action</i> Built Google sign-in and private knowledge bases, embedded documents in pgvector and had Gemini answer over the retrieved passages.&ensp;<i>Result</i> Every answer is <b>grounded and cited</b>; it <b>says so when the answer isn't there</b>.</p>
+    </div>
+    <div class="entry">
+      <div class="head"><h3>Voice Support Agent <span class="org">· AI agent with speech</span></h3><span class="stack">OpenAI Agents SDK · Firecrawl · Qdrant · TTS</span></div>
+      <p class="sr"><i>Situation</i> Docs are long; users want a direct answer.&ensp;<i>Task</i> An agent that learns any docs site and speaks its answers.&ensp;<i>Action</i> Crawled with Firecrawl, semantic search in Qdrant, agent on the OpenAI Agents SDK with text-to-speech.&ensp;<i>Result</i> Answers in <b>text and a natural, selectable voice</b>, with <b>source pages</b> listed.</p>
+    </div>
+    <div class="entry">
+      <div class="head"><h3>Develop Team <span class="org">· multi-agent software team</span></h3><span class="stack">Flowise · n8n · Supabase</span></div>
+      <p class="sr"><i>Situation</i> A feature needs planning, design, code and tests.&ensp;<i>Task</i> Automate it with cooperating AI agents.&ensp;<i>Action</i> Orchestrated PM, architect, developer and tester agents in Flowise and n8n under a supervisor, with a Supabase web console.&ensp;<i>Result</i> One request yields <b>spec, design, code and tests</b>, with <b>fixes looped until tests pass</b>.</p>
+    </div>
+    <div class="entry">
+      <div class="head"><h3>Income Prediction <span class="org">· gradient boosting</span></h3><span class="stack">Python · scikit-learn · XGBoost</span></div>
+      <p class="sr"><i>Situation</i> 32,561 census records, imbalanced target.&ensp;<i>Task</i> Predict incomes over $50K and beat simpler models.&ensp;<i>Action</i> Built boosting from scratch, then tuned gradient boosting with early stopping against logistic regression and a random forest, checking results across groups.&ensp;<i>Result</i> <b>87% accuracy, 0.92 ROC-AUC</b> on unseen data, ahead of both.</p>
+    </div>
+    <div class="entry">
+      <div class="head"><h3>Immersive 3D brand websites <span class="org">· <a class="out" href="https://www.gurucharan.me/go/perfume">Écorce Parfums</a>, <a class="out" href="https://www.gurucharan.me/go/lays">Lay's Crunch Lab</a>, <a class="out" href="https://www.gurucharan.me/go/movade">Movade</a></span></h3><span class="stack">Three.js · WebGL · JavaScript</span></div>
+      <p class="sr"><i>Situation</i> Launch pages look alike; the product gets lost.&ensp;<i>Task</i> Make the product itself the experience.&ensp;<i>Action</i> 3D products with scroll-driven motion in Three.js: bottles orbiting a fragrance wheel, a chip bag that turns on scroll, a misty rainforest hero.&ensp;<i>Result</i> Three <b>live, responsive campaign sites</b>.</p>
+    </div>
+    <div class="entry">
+      <div class="head"><h3>More machine learning <span class="org">· <a class="out" href="https://www.gurucharan.me/go/ml">11 algorithms, each on a real dataset</a></span></h3></div>
+      <p class="sr">Insurance cost with linear regression (<b>R² 0.78 → 0.87</b>, error $4,181 → $2,755) · breast-cancer diagnosis with k-NN built from scratch (<b>0.97 ROC-AUC</b>) · wine cultivars from 5 of 13 features with PCA (<b>97.8%</b>) · handwritten digits with Naive Bayes + PCA (<b>94.9%</b>) · customer churn with a random forest (<b>0.85 ROC-AUC</b>) · credit default with a neural network in Keras (<b>0.77 ROC-AUC</b>).</p>
     </div>
   </section>
 
   <section>
-    <h2>Leadership &amp; Activities</h2>
-    <div class="item">
-      <div class="row"><span><b>Google Developers Group On Campus, SIMATS</b> | <span class="tech">Member, on-site</span></span><span class="r">Nov 2026 – Present</span></div>
-      <ul>
-        <li>Attend hands-on workshops on Google technologies and developer tools; network with developers and industry experts.</li>
-      </ul>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>AI &amp; LLMs</dt><dd>Agentic AI, RAG, LLMs, LLMOps, fine-tuning basics, LangChain, LangGraph, Claude Agent SDK, MCP, PyTorch, FastAPI</dd>
+      <dt>Machine learning</dt><dd>scikit-learn, XGBoost, Keras, pandas, NumPy, model evaluation</dd>
+      <dt>Engineering</dt><dd>Python, JavaScript, TypeScript, C++, Rust, HTML, SQL, React, Next.js, Node.js, Three.js, Git, GitHub, Docker, Kubernetes, MongoDB, PostgreSQL, Hugging Face, Blender, Higgsfield, Excel</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="head"><h3>B.Tech, Artificial Intelligence <span class="org">· Saveetha University (SIMATS), Chennai</span></h3><span class="when">2024 — 2028 (expected)</span></div>
     </div>
-    <div class="item">
-      <div class="row"><span><b>Cricket</b> | <span class="tech">Batsman, Tirupattur &amp; Chennai</span>: focus and decision-making under pressure</span><span class="r">2012 – Present</span></div>
+    <div class="entry" style="margin-top:1mm">
+      <div class="head"><h3>Higher Secondary, Bio-Maths <span class="org">· Shepherds Matric Hr Sec School, Tirupattur</span></h3><span class="when">2022 — 2024</span></div>
     </div>
+  </section>
+
+  <section>
+    <h2>Activities</h2>
+    <p>Cricketer (batsman) since 2012, playing in Tirupattur and Chennai: focus, patience and decision-making under pressure.</p>
   </section>
 
 </div>
