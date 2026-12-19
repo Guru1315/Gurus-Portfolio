@@ -2,7 +2,7 @@
 // Off until the visitor turns them on with the speaker button; the choice is kept in localStorage,
 // and every page of the site (and the room frame inside the home page) follows it.
 
-export type SfxName = "tick" | "cord" | "creak" | "whoosh" | "thud" | "shimmer" | "flip" | "on";
+export type SfxName = "tick" | "cord" | "latch" | "whoosh" | "thud" | "shimmer" | "flip" | "on";
 
 const KEY = "site-sound";
 let ctx: AudioContext | null = null;
@@ -58,8 +58,8 @@ function hiss(c: AudioContext, t: number, filter: BiquadFilterType, f0: number, 
 
 /* ----- the sounds ----- */
 // each sound's level, measured so they all sit at a similar, gentle loudness
-// (taps and creaks quieter than the deliberate moments: the cord, a door, the card)
-const VOL: Record<SfxName, number> = { tick: 6, cord: 3.5, creak: 10, whoosh: 6, thud: 1.8, shimmer: 2, flip: 6, on: 3 };
+// (taps and door latches quieter than the deliberate moments: the cord, a door opening, the card)
+const VOL: Record<SfxName, number> = { tick: 6, cord: 3.5, latch: 4, whoosh: 6, thud: 1.8, shimmer: 2, flip: 6, on: 3 };
 
 const SOUNDS: Record<SfxName, (c: AudioContext, t: number, o: { pitch?: number }) => void> = {
   // a soft, short tap for buttons and links
@@ -75,26 +75,12 @@ const SOUNDS: Record<SfxName, (c: AudioContext, t: number, o: { pitch?: number }
     hiss(c, t + 0.07, "bandpass", 1500 * p, 900 * p, 1.5, 0.12, 0.001, 0.05);
     tone(c, t + 0.07, 190 * p, 90 * p, 0.12, 0.003, 0.09);
   },
-  // an old hinge: a stick-slip buzz that rises and falls, through two resonances
-  creak(c, t) {
-    const dur = 0.55 + Math.random() * 0.2;
-    const o = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain();
-    const f1 = c.createBiquadFilter(), f2 = c.createBiquadFilter(), g = c.createGain();
-    const base = 55 + Math.random() * 20;
-    o.type = "sawtooth";
-    o.frequency.setValueAtTime(base, t);
-    o.frequency.linearRampToValueAtTime(base * 1.9, t + dur * 0.55);
-    o.frequency.linearRampToValueAtTime(base * 1.3, t + dur);
-    lfo.frequency.value = 9 + Math.random() * 5; lg.gain.value = base * 0.18;
-    lfo.connect(lg).connect(o.frequency);
-    f1.type = "bandpass"; f1.frequency.value = 900 + Math.random() * 300; f1.Q.value = 9;
-    f2.type = "bandpass"; f2.frequency.value = 2100 + Math.random() * 400; f2.Q.value = 12;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.09, t + 0.08);
-    g.gain.setValueAtTime(0.09, t + dur * 0.6);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(f1).connect(g); o.connect(f2).connect(g); g.connect(bus!);
-    o.start(t); lfo.start(t); o.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
+  // a door handle: the latch tongue clicking back, then the lower knock of the door coming free
+  latch(c, t) {
+    hiss(c, t, "bandpass", 2600, 2000, 3, 0.12, 0.001, 0.03);
+    tone(c, t, 1900, 1500, 0.03, 0.001, 0.025, "triangle");
+    hiss(c, t + 0.05, "bandpass", 1700, 1300, 3, 0.09, 0.001, 0.035);
+    tone(c, t + 0.05, 170, 120, 0.08, 0.002, 0.08);
   },
   // air moving past as a door swings wide and you walk through
   whoosh(c, t) {

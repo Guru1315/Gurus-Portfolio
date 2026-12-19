@@ -1031,7 +1031,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     d.way.addEventListener('pointerenter', () => warm(i));
     d.way.addEventListener('focus', () => warm(i));
     if (canHover){
-      d.way.addEventListener('mouseenter', () => { if (!busy){ d.s.set(.1); sfx('creak', { gap: 450 }); } });
+      d.way.addEventListener('mouseenter', () => { if (!busy){ d.s.set(.1); sfx('latch', { gap: 250 }); } });
       d.way.addEventListener('mouseleave', () => { if (!busy) d.s.set(0); });
     }
     d.way.addEventListener('click', () => enter(i));
@@ -1193,7 +1193,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   function enter(i){
     if (busy) return;
     busy = true; warm(i); lift();
-    sfx('creak'); sfx('whoosh');
+    sfx('latch'); sfx('whoosh');
     showBadge(false);
     window.__doorHover?.(-1); sec.classList.remove('focus'); units.forEach(u => u.classList.remove('on')); dinfo.classList.remove('on');
     const d = doorsState[i];
