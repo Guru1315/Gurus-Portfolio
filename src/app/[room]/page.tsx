@@ -16,7 +16,7 @@ const SHARE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Guru Charan, Web, AI and ML Developer and UI/UX and Graphic Designer, in a maroon suit",
+  alt: "Guru Charan, Web, AI and ML Developer and UI/UX and Graphic Designer",
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -71,14 +71,14 @@ export function portfolioMarkup(c: SiteContent): string {
 
 <main id="main">
   <!-- ============ Hero ============ -->
-  <section id="home" class="hero" aria-label="Introduction">
+  <section id="home" class="hero${c.portrait ? "" : " hero--nophoto"}" aria-label="Introduction">
     <div class="hero__vig" aria-hidden="true"></div>
 
     <div class="hero__stage">
       <div class="fig" id="fig">
-        <img id="figBase" src="/sites/portfolio/portrait-bw.webp" alt="" decoding="async" fetchpriority="high" aria-hidden="true">
+${c.portrait ? `        <img id="figBase" src="${esc(c.portrait.bw)}" alt="" decoding="async" fetchpriority="high" aria-hidden="true">
         <canvas id="figCanvas" aria-hidden="true"></canvas>
-        <button class="fig__card" id="holoOpen" aria-haspopup="dialog" aria-controls="holo">My ability card</button>
+` : ""}        <button class="fig__card" id="holoOpen" aria-haspopup="dialog" aria-controls="holo">My ability card</button>
       </div>
     </div>
 
