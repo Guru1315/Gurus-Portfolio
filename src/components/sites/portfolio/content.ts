@@ -2,7 +2,7 @@
 // Photos: the hero photo is off (portrait: null below). To add one, put a black & white and a colour cut-out
 // (801×1033, transparent background, figure standing on the bottom edge) in public/sites/portfolio/ and set
 // portrait. The ability card's photo is public/sites/portfolio/card/win_sub.webp and, for the 3D card,
-// public/ability-card/assets/subject.webp (both transparent for now).
+// public/ability-card/assets/subject.webp (both show the gold GC monogram for now).
 
 export type Chapter = {
   /** Four-digit year the odometer rolls to while this chapter is in view. */
