@@ -59,7 +59,7 @@ function hiss(c: AudioContext, t: number, filter: BiquadFilterType, f0: number, 
 /* ----- the sounds ----- */
 // each sound's level, measured so they all sit at a similar, gentle loudness
 // (taps and door latches quieter than the deliberate moments: the cord, a door opening, the card)
-const VOL: Record<SfxName, number> = { tick: 6, cord: 3.5, latch: 4, whoosh: 6, thud: 1.8, shimmer: 2, flip: 6, on: 3 };
+const VOL: Record<SfxName, number> = { tick: 6, cord: 3.5, latch: 4, whoosh: 2.5, thud: 1.8, shimmer: 2, flip: 6, on: 3 };
 
 const SOUNDS: Record<SfxName, (c: AudioContext, t: number, o: { pitch?: number }) => void> = {
   // a soft, short tap for buttons and links
