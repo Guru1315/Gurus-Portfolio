@@ -23,6 +23,8 @@ export type SiteContent = {
   description: string;
   /** Hero photo: black & white shown by default, colour revealed under the cursor. null hides the photo. */
   portrait: { bw: string; colour: string } | null;
+  /** Initials drawn large in the hero while there is no portrait; they take colour under the cursor. */
+  monogram: string;
   timeline: Chapter[];
 };
 
@@ -37,6 +39,7 @@ export const site: SiteContent = {
   // No photo for now. To add one, set e.g.
   // { bw: "/sites/portfolio/portrait-bw.webp", colour: "/sites/portfolio/portrait-colour.webp" }
   portrait: null,
+  monogram: "GC",
   timeline: [
     {
       year: "2026",

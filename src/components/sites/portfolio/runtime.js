@@ -445,6 +445,112 @@ if (!$('#figCanvas')){
   $('#figCanvas')?.remove();                                     // touch screens: the black & white photo, no reveal
 } else liquidReveal($('#fig'), $('#figCanvas'), COLOUR_SRC);
 
+/* ---------- Monogram (no photo): big outlined initials that take colour where the cursor passes ---------- */
+(() => {
+  const box = $('#mono');
+  if (!box) return;
+  const cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
+  const text = box.dataset.text || '';
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const mk = () => { const c = document.createElement('canvas'); return [c, c.getContext('2d')]; };
+  const [baseC, bX] = mk(), [colC, cX] = mk(), [mask, mX] = mk(), [tmp, tX] = mk();
+  // the doors' colours, and brighter versions of them for the charcoal dark mode
+  const PAL = {
+    light: { line: 'rgba(26,24,24,.42)', tint: .13, stops: ['#a4552c', '#8c2a3c', '#4a3540', '#22304a', '#1f4f52'] },
+    dark:  { line: 'rgba(232,228,224,.38)', tint: .16, stops: ['#e58a52', '#d85d75', '#a47cc9', '#6f90dc', '#4fb5aa'] }
+  };
+  const FONT = px => `800 ${px}px Onest, ui-sans-serif, system-ui, sans-serif`;
+  let W = 1, H = 1, radius = 1, live = false;
+  const points = []; let last = null, idle = 999, running = false;
+
+  function paint(){
+    const p = PAL[getMode()];
+    const right = matchMedia('(min-width: 1024px)').matches;     // beside the text on desktop, centred below it on smaller screens
+    for (const x of [bX, cX]){ x.clearRect(0, 0, W, H); x.font = FONT(100); x.textBaseline = 'alphabetic'; }
+    const m = bX.measureText(text);
+    const gw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, gh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+    if (!gw || !gh) return;
+    const s = Math.min(W * .97 / gw, H * .9 / gh), size = 100 * s;
+    const gx = right ? W * .995 - gw * s : (W - gw * s) / 2;
+    const x = gx + m.actualBoundingBoxLeft * s, y = (H - gh * s) / 2 + m.actualBoundingBoxAscent * s;
+    for (const c of [bX, cX]) c.font = FONT(size);
+    const g = cX.createLinearGradient(gx, y, gx + gw * s, y - gh * s);
+    p.stops.forEach((c, i) => g.addColorStop(i / (p.stops.length - 1), c));
+    cX.fillStyle = g; cX.fillText(text, x, y);
+    // at rest: a faint wash of the colours inside a fine outline
+    bX.globalAlpha = p.tint; bX.fillStyle = g; bX.fillText(text, x, y); bX.globalAlpha = 1;
+    bX.lineWidth = Math.max(1.25 * dpr, size * .006); bX.lineJoin = 'round'; bX.strokeStyle = p.line; bX.strokeText(text, x, y);
+    radius = H * .3;
+    render();
+  }
+  function measure(){
+    const r = box.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
+    for (const c of [cv, baseC, colC, mask, tmp]){ c.width = W; c.height = H; }
+    paint();
+  }
+  function render(){
+    ctx.clearRect(0, 0, W, H);
+    if (reduced){ ctx.drawImage(colC, 0, 0); return; }          // no motion: the initials simply sit in colour
+    ctx.drawImage(baseC, 0, 0);
+    if (!live) return;
+    tX.globalCompositeOperation = 'source-over';
+    tX.clearRect(0, 0, W, H); tX.drawImage(colC, 0, 0);
+    tX.globalCompositeOperation = 'destination-in'; tX.drawImage(mask, 0, 0);   // colour, only where the brush has been
+    ctx.drawImage(tmp, 0, 0);
+  }
+  function stamp(x, y){
+    const g = mX.createRadialGradient(x, y, 0, x, y, radius);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.55, 'rgba(255,255,255,.82)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    mX.globalCompositeOperation = 'source-over'; mX.fillStyle = g; mX.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  }
+  function frame(){
+    const drawing = points.length > 0;
+    if (drawing) idle = 0; else idle++;
+    if (idle >= 120){ live = false; mX.clearRect(0, 0, W, H); render(); running = false; return; }
+    mX.globalCompositeOperation = 'destination-out';
+    mX.fillStyle = `rgba(0,0,0,${drawing ? .016 : Math.min(.016 + idle * .004, .5)})`;
+    mX.fillRect(0, 0, W, H);
+    if (drawing){ for (const p of points) stamp(p.x, p.y); points.length = 0; }
+    live = true; render();
+    requestAnimationFrame(frame);
+  }
+  function wake(){ if (!running){ running = true; idle = 0; requestAnimationFrame(frame); } }
+  function brush(e){
+    const r = box.getBoundingClientRect();
+    const x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
+    if (x < -radius || y < -radius || x > W + radius || y > H + radius){ last = null; return; }
+    if (last){
+      const dx = x - last.x, dy = y - last.y, n = Math.min(Math.ceil(Math.hypot(dx, dy) / Math.max(radius * .3, 1)), 60);
+      for (let i = 1; i <= n; i++) points.push({ x: last.x + dx * i / n, y: last.y + dy * i / n });
+    } else points.push({ x, y });
+    last = { x, y }; wake();
+  }
+  if (!reduced){
+    addEventListener('pointermove', brush, { passive: true });
+    addEventListener('pointerdown', brush, { passive: true });
+    // once the hero is in, one slow stroke across the initials shows that they take colour
+    const sweep = () => {
+      const t0 = performance.now(), dur = 1500;
+      (function go(now){
+        const t = Math.min((now - t0) / dur, 1), e = t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+        points.push({ x: W * (.05 + .9 * e), y: H * (.5 + .16 * Math.sin(e * Math.PI * 2)) }); wake();
+        if (t < 1) requestAnimationFrame(go);
+      })(t0);
+    };
+    const whenReady = () => setTimeout(sweep, 1100);
+    if (document.body.classList.contains('ready')) whenReady();
+    else {
+      const mo = new MutationObserver(() => { if (document.body.classList.contains('ready')){ mo.disconnect(); whenReady(); } });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-mode'] });   // redraw in the other mode's colours
+  new ResizeObserver(measure).observe(box);
+  measure();
+  if (document.fonts) document.fonts.load(FONT(100)).then(paint, () => {});
+})();
+
 /* ---------- Mode (light / dark) ---------- */
 const MODE_KEY = 'site-mode';
 const themeMeta = document.querySelector('meta[name="theme-color"]');
