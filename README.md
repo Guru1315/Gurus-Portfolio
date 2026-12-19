@@ -35,7 +35,7 @@ Five doors, one per skill. Hover and a door cracks open; click and it swings ope
 | Door | What's in the room |
 |:--|:--|
 | **Web Development** | Immersive launch sites: Lay's Crunch Lab, Écorce Parfums, Movade, Matchday Arena, Navis Luxury Cruises, Cherry Kiss |
-| **AI Project Development** | RAG apps and AI agents: DocuMind AI, MindLab AI, Voice Support Agent, Develop Team, AI Fraud Investigation, AI Health & Fitness Planner, PlanAI and more |
+| **AI Project Development** | RAG apps and AI agents: DocuMind AI, MindLab AI, Voice Support Agent, Develop Team, AI Fraud Investigation, AI Health & Fitness Planner and more |
 | **ML Development** | 11 algorithms, each on a real dataset, with its headline score on the card (0.97 ROC-AUC, 97.8% accuracy, R² 0.87…) |
 | **UI/UX Design** | Product pages, 3D showcases and visual stories |
 | **Graphic Design** | Brand identities, social carousels you can flip through, posters and logos |
