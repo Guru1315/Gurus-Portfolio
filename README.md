@@ -51,6 +51,19 @@ A collectible-style card of my skills at [`/ability-card`](https://www.guruchara
 ### 💼 Hire me
 A four-question flow (what you need, who you are, when, and how to reach you) that saves each enquiry to a Supabase database and emails me the moment it arrives.
 
+### 🔊 Sound effects
+Off until you turn them on with the speaker button in the header, on the home page and in every room. The site remembers your choice. Every sound is made in the browser with the Web Audio API, so there are no audio files to download.
+
+| When you… | You hear |
+|:--|:--|
+| Pull the lamp cord | The click of a pull switch, deeper when going dark |
+| Hover over a door | A door handle's latch clicking |
+| Go through a door | The latch, then a whoosh of air |
+| Come back to the doors | A whoosh, then the door settling shut |
+| Open the ability card | A little glitter of bells |
+| Flip the card | A quick turn |
+| Click any other button or link | A soft tap |
+
 ### 🔧 And the details
 - Smooth scrolling with Lenis, and spring-based motion throughout.
 - Clean addresses: the address bar reads `/home`, `/work` or `/my-story` as you move down the page, and every room has its own URL (`/web-developer`, `/ml-developer`…).
@@ -82,6 +95,7 @@ A four-question flow (what you need, who you are, when, and how to reach you) th
 | Site | Next.js 16 (App Router), React 19, TypeScript |
 | Motion | Hand-written vanilla JavaScript, CSS animations, view transitions, Lenis smooth scroll |
 | 3D | Three.js (WebGL) for the ability card |
+| Sound | The Web Audio API: every sound is synthesised in the browser |
 | Enquiries | Supabase (Postgres with row-level security), a Supabase Edge Function, Resend for email |
 | Hosting | Vercel, deployed from `main`, on the custom domain [gurucharan.me](https://www.gurucharan.me) |
 
@@ -100,6 +114,7 @@ src/
     rooms.ts                  every room and its projects
     markup.ts                 the home page's HTML
     runtime.js                everything that moves: doors, calendar, monogram colour reveal (or the portrait reveal, when a photo is set), lamp, form, scroll
+    sfx.ts                    the sound effects and the speaker button
     Room.tsx, room.css        the room pages
     portfolio.css             the home page's styles
 public/
