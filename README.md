@@ -17,14 +17,14 @@ Web development, AI projects, machine learning, UI/UX and graphic design, each b
 
 <br/><br/>
 
-<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: a black-and-white portrait beside 'Hi, I'm Guru. I am a…' and a flip calendar of roles, with Hire me, See my work and Download CV buttons"/></a>
+<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: 'Hi, I'm Guru. I am a…' with a flip calendar of roles, and Hire me, See my work and Download CV buttons"/></a>
 
 </div>
 
 ## ✨ What's inside
 
 ### 🏠 Home
-- **A portrait that comes alive.** The photo is black and white; move the cursor over it and the colour version shows through underneath.
+- **An optional portrait.** A black-and-white photo that turns colour under the cursor. It's switched off for now: set `portrait` in `content.ts` to bring it back.
 - **A flip calendar of roles.** "I am a…" flips through Web Developer, AI Developer, ML Developer, UI/UX Designer and Graphic Designer, like a desk calendar.
 - **A lamp you can pull.** Tug the hanging cord to switch between light and dark mode.
 - **A page loader made of doors.** The doors' colours stack up while the page loads, then slide apart to open it.
@@ -71,7 +71,7 @@ A four-question flow (what you need, who you are, when, and how to reach you) th
 </tr>
 <tr>
 <td><img src="docs/readme/story.jpg" alt="My story: a timeline starting at 2026 with Google Developers Group On Campus"/></td>
-<td align="center"><img src="docs/readme/card.jpg" width="62%" alt="The 3D ability card: Guru Charan in a maroon suit, with Web Development 90, UI/UX Design 85, ML Development 85 and AI Development 75"/></td>
+<td align="center"><img src="docs/readme/card.jpg" width="62%" alt="The 3D ability card: Guru Charan, with Web Development 90, UI/UX Design 85, ML Development 85 and AI Development 75"/></td>
 </tr>
 </table>
 
@@ -99,11 +99,11 @@ src/
     content.ts                my details, roles and timeline
     rooms.ts                  every room and its projects
     markup.ts                 the home page's HTML
-    runtime.js                everything that moves: doors, calendar, portrait reveal, lamp, form, scroll
+    runtime.js                everything that moves: doors, calendar, portrait reveal (when a photo is set), lamp, form, scroll
     Room.tsx, room.css        the room pages
     portfolio.css             the home page's styles
 public/
-  sites/portfolio/            portraits, project screenshots, design work, fonts
+  sites/portfolio/            project screenshots, design work, card images, fonts
   ability-card/               the 3D ability card
   Guru-Charan-Resume.pdf
 supabase/
