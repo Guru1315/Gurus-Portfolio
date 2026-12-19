@@ -1360,7 +1360,7 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
   });
 } else {
   stopScroll();
-  // whatever happens in the intro, the site always opens: any error, or an intro that hasn't finished in 9 s, lets you straight in
+  // whatever happens in the intro, the site always opens: any error, or an intro that hasn't finished in 6 s, lets you straight in
   let introDone = false;
   const bailOut = () => {
     if (introDone) return; introDone = true;
@@ -1368,27 +1368,31 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
     document.body.classList.add('ready'); startScroll(); dispatchEvent(new Event('intro:ready'));
   };
   window.__introBail = bailOut;
-  setTimeout(bailOut, 9000);
+  setTimeout(bailOut, 6000);
+  // the full count-up plays once per visit; coming back to the home page in the same visit, the colours just stack and open
+  let seen = false;
+  try { seen = sessionStorage.getItem('intro-seen') === '1'; sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
   try {
   const num = $('#ldCount'), pills = [...loader.querySelectorAll('.ld__pill')];
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  // real progress: fonts first, then the page's images; the counter never runs ahead of what has actually loaded
+  // real progress: the counter never runs ahead of the fonts, the one thing the opening screen needs
+  // (pictures further down the page carry on loading behind it), and no one waits on them longer than 2.5 s
   let ready = .55;
-  document.fonts?.ready.then(() => { ready = Math.max(ready, .85); });
   const loaded = () => { ready = 1; };
-  if (document.readyState === 'complete') loaded(); else addEventListener('load', loaded, { once: true });
-  setTimeout(loaded, 5000);                               // never keep anyone waiting long
+  document.fonts?.ready.then(loaded);
+  if (seen || document.readyState === 'complete') loaded(); else addEventListener('load', loaded, { once: true });
+  setTimeout(loaded, 2500);
   // one colour joins the stack for each equal share of the way
   const paint = p => { loader.style.setProperty('--p', p.toFixed(3)); pills.forEach((el, k) => el.classList.toggle('on', p >= k / pills.length + .02 || p >= 1)); };
-  const FILL = 1600;
+  const FILL = seen ? 350 : 900;
   let t0 = null, shown = 0;
   function loadTick(now){
     if (t0 === null) t0 = now;
     const want = Math.min(ease(Math.min(1, (now - t0) / FILL)), ready);
-    shown += (want - shown) * .18; if (want - shown < .002) shown = want;
+    shown += (want - shown) * .3; if (want - shown < .002) shown = want;
     paint(shown);
     num.textContent = String(Math.round(shown * 100)).padStart(3, '0');
-    if (shown < 1) requestAnimationFrame(t => { try { loadTick(t); } catch (e) { bailOut(); } }); else setTimeout(finish, 520);   // the last colour lands, then it opens
+    if (shown < 1) requestAnimationFrame(t => { try { loadTick(t); } catch (e) { bailOut(); } }); else setTimeout(finish, seen ? 80 : 220);   // the last colour lands, then it opens
   }
   function finish(){
     loader.classList.add('out');                             // the colours slide away and the curtain lifts
