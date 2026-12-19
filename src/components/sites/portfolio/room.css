@@ -430,3 +430,9 @@ html[data-mode="dark"] .stage.ph::after{background:radial-gradient(closest-side,
 
 /* the room menu's longest label ("AI Project Development") needs the room the clock takes: show the clock only on wide screens */
 @media (max-width:1679.98px){.rn__clock{display:none!important}}
+/* sound on/off */
+.rn__snd{display:inline-flex;flex:none;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;padding:0;border-radius:999px;border:1px solid rgba(var(--fg-rgb),.12);background:none;color:rgba(var(--fg-rgb),.6);cursor:pointer;transition:color .2s,border-color .2s}
+.rn__snd:hover,.rn__snd[aria-pressed="true"]{color:rgb(var(--fg-rgb));border-color:rgba(var(--fg-rgb),.24)}
+.rn__snd svg{width:1.1rem;height:1.1rem}
+@media (min-width:1200px){.rn__clock{margin-left:auto}}
+@media (max-width:1199.98px){.rn__snd{order:98;margin-left:auto}.rn__menu{margin-left:0}}

@@ -7815,6 +7815,7 @@ init().catch((err) => {
   if (window.parent === window) return;
   var say = function(m){ m.holo = m.holo || 'x'; parent.postMessage(m, '*'); };
   addEventListener('keydown', function(e){ if (e.key === 'Escape') say({ holo: 'close' }); });
+  addEventListener('dblclick', function(){ say({ holo: 'flip' }); });   /* the page plays the flip sound */
   var fill = document.getElementById('ld-fill'), stage = document.getElementById('ld-stage'), last = -1, done = false;
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ say({ holo: 'up' }); }); });
   var poll = setInterval(function(){

@@ -56,6 +56,7 @@ export function portfolioMarkup(c: SiteContent): string {
         <span class="clock__sep" aria-hidden="true">•</span>
         <span class="clock__date" data-date>12 March, 2025</span><span class="clock__ds" data-dshort>12 Mar</span>
       </div>
+      <button class="chip snd" type="button" data-sound aria-pressed="false" aria-label="Sound off: turn sound on" title="Sound off"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg></button>
       <button class="chip menu-btn" id="menuBtn" style="min-height:44px;min-width:44px" aria-haspopup="dialog" aria-controls="navm" aria-label="Menu">
         <span data-h="s 1 1.05" data-hs="320 18" data-ht=".menu-btn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="word">Menu</span></span>
       </button>
@@ -64,7 +65,7 @@ export function portfolioMarkup(c: SiteContent): string {
 </header>
 
 <!-- ============ Pull cord: light / dark switch ============ -->
-<div class="cord" id="cord">
+<div class="cord" id="cord" data-nosfx>
   <canvas class="cord__cv" aria-hidden="true"></canvas>
   <button class="cord__hit" id="cordHit" role="switch" aria-checked="false" aria-label="Dark mode (pull the cord)"></button>
 </div>

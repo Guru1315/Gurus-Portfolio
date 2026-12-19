@@ -6,6 +6,7 @@
 import { useEffect } from "react";
 import { site } from "./content";
 import { ROOMS, type RoomInfo, type World } from "./rooms";
+import { bindSoundButtons, tapSounds } from "./sfx";
 import "./room.css";
 
 const ARROW = (
@@ -78,6 +79,13 @@ export function Room({ room }: { room: RoomInfo }) {
             <span className="d">·</span>
             <span className="d" data-fdate />
           </div>
+          <button className="rn__snd" type="button" data-sound aria-pressed="false" aria-label="Sound off: turn sound on" title="Sound off">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M11 5 6 9H3v6h3l5 4V5z" />
+              <path d="m16 9 5 6" />
+              <path d="m21 9-5 6" />
+            </svg>
+          </button>
           <button className="rn__menu" id="rnMenu" aria-expanded="false" aria-controls="rnPanel">
             <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M4 6h16M4 12h16M4 18h16" />
@@ -392,6 +400,9 @@ function initRoom(worldData?: World[]) {
   };
 
   if (EMBED) root.classList.add("embed");
+  // sound: the same speaker switch and button taps as the home page (sfx.ts)
+  bindSoundButtons(document.querySelectorAll<HTMLElement>("[data-sound]"));
+  tapSounds();
   try {
     if (localStorage.getItem("site-mode") === "dark") root.dataset.mode = "dark";
   } catch {}

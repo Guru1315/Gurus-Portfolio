@@ -1,5 +1,6 @@
 /* eslint-disable */
 // Ported from the source page's inline scripts. Runs once in the browser after the markup mounts.
+import { sfx, bindSoundButtons, tapSounds } from './sfx';
 let started = false;
 
 export async function initPortfolio(cfg) {
@@ -12,6 +13,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
+
+/* ---------- Sound: off until the speaker button turns it on (see sfx.ts) ---------- */
+bindSoundButtons(document.querySelectorAll('[data-sound]'));
+tapSounds();
 
 /* ---------- adaptive grid scale-up above 1920px ---------- */
 function applyAdaptiveGrid(){
@@ -633,7 +638,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
       extV += (-K * ext - C * extV) * dt;
       ext += extV * dt;
     }
-    if (ext > EXT_MAX * .8 && armed && live){ armed = false; toggleMode(); try { navigator.vibrate?.(12); } catch (e) {} }
+    if (ext > EXT_MAX * .8 && armed && live){ armed = false; sfx('cord', { pitch: getMode() === 'dark' ? 1.12 : .85 }); toggleMode(); try { navigator.vibrate?.(12); } catch (e) {} }
     if (ext < EXT_MAX * .22) armed = true;
 
     const a = pts[0];
@@ -1026,7 +1031,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
     d.way.addEventListener('pointerenter', () => warm(i));
     d.way.addEventListener('focus', () => warm(i));
     if (canHover){
-      d.way.addEventListener('mouseenter', () => { if (!busy) d.s.set(.1); });
+      d.way.addEventListener('mouseenter', () => { if (!busy){ d.s.set(.1); sfx('creak', { gap: 450 }); } });
       d.way.addEventListener('mouseleave', () => { if (!busy) d.s.set(0); });
     }
     d.way.addEventListener('click', () => enter(i));
@@ -1188,6 +1193,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   function enter(i){
     if (busy) return;
     busy = true; warm(i); lift();
+    sfx('creak'); sfx('whoosh');
     showBadge(false);
     window.__doorHover?.(-1); sec.classList.remove('focus'); units.forEach(u => u.classList.remove('on')); dinfo.classList.remove('on');
     const d = doorsState[i];
@@ -1270,6 +1276,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   function leaveWall(){
     if (!inWall) return;
     inWall = false;
+    sfx('whoosh');
     wallv.classList.remove('live');
     document.title = DOC_TITLE;
     const d = doorsState[cur];
@@ -1293,7 +1300,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
         back.finished.then(() => {
           cancelAnimationFrame(walkRaf); sec.style.transform = ''; dark.hidden = true; shade.hidden = true;
           sec.classList.remove('through', 'lift'); sec.style.transformOrigin = '';
-          d.s.set(0);
+          d.s.set(0); sfx('thud');
           $('#cord')?.classList.remove('away'); $('.hdr')?.classList.remove('away');
           busy = false;
           holdScroll(false);
@@ -1479,6 +1486,7 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
     const m = e.data || {};
     if (!m.holo || !frame || e.source !== frame.contentWindow) return;   // only the card's own frame can talk to this layer
     if (m.holo === 'close') return hide();
+    if (m.holo === 'flip') return sfx('flip');                            // double-click inside the 3D card
     if (!frame || !isOpen || useLite) return;
     // the frame now draws the same loader itself: show it and step aside, with no visible change
     if ((m.holo === 'up' || m.holo === 'progress') && !frame.classList.contains('up') && !handing){
@@ -1521,18 +1529,18 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
   let from = null;
   hc.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; try { hc.setPointerCapture(e.pointerId); } catch (err) {} });
   hc.addEventListener('pointerup', e => {
-    if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 9) hc.classList.toggle('flip');
+    if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 9){ hc.classList.toggle('flip'); sfx('flip'); }
     from = null;
   });
-  hc.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); hc.classList.toggle('flip'); } });
+  hc.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); hc.classList.toggle('flip'); sfx('flip'); } });
   // phones that report their own tilt move the card without a finger on it
   addEventListener('deviceorientation', e => {
     if (held || e.gamma == null || !isOpen) return;
     tx = clamp(e.gamma / 28); ty = clamp(((e.beta == null ? 45 : e.beta) - 45) / 30);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) spin(false); else if (isOpen && useLite) spin(true); });
-  open.addEventListener('click', e => { e.stopPropagation(); show(); });
-  fig.addEventListener('click', e => { if (!e.target.closest('.fig__card')) show(); });
+  open.addEventListener('click', e => { e.stopPropagation(); sfx('shimmer'); show(); });
+  fig.addEventListener('click', e => { if (!e.target.closest('.fig__card')){ sfx('shimmer'); show(); } });
   $('#holoClose').addEventListener('click', hide);
   addEventListener('keydown', e => {
     if (!isOpen) return;
