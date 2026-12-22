@@ -51,6 +51,14 @@ A collectible-style card of my skills at [`/ability-card`](https://www.guruchara
 ### 💼 Hire me
 A four-question flow (what you need, who you are, when, and how to reach you) that saves each enquiry to a Supabase database and emails me the moment it arrives.
 
+### 🔐 Admin page
+A private dashboard at `/admin`, behind a sign-in, where I follow up on each enquiry.
+
+- **Everything in one place.** Every enquiry with its contact details, plus totals for new, replied, won, this month and all time.
+- **Track each one.** Mark it New, Replied, Won or Archived, and keep a private note on it.
+- **Find it fast.** Filter by status, or search by name, email, project or note.
+- **Private by design.** The database itself checks who is asking: only an approved admin can read enquiries, and nobody can delete one from the site. The page isn't linked from the site and asks search engines not to list it.
+
 ### 🔊 Sound effects
 Off until you turn them on with the speaker button in the header, on the home page and in every room. The site remembers your choice. Every sound is made in the browser with the Web Audio API, so there are no audio files to download.
 
@@ -97,6 +105,7 @@ Off until you turn them on with the speaker button in the header, on the home pa
 | 3D | Three.js (WebGL) for the ability card |
 | Sound | The Web Audio API: every sound is synthesised in the browser |
 | Enquiries | Supabase (Postgres with row-level security), a Supabase Edge Function, Resend for email |
+| Admin page | Supabase Auth for the sign-in, with row-level security deciding who can read enquiries |
 | Hosting | Vercel, deployed from `main`, on the custom domain [gurucharan.me](https://www.gurucharan.me) |
 
 ## 📁 Project structure
@@ -106,6 +115,7 @@ src/
   app/
     page.tsx                  home page
     [room]/page.tsx           one page per door (web-developer, ml-developer…)
+    admin/                    the private enquiries dashboard
     legal/                    the privacy page
     layout.tsx                site-wide metadata and share images
     robots.ts, sitemap.ts
@@ -122,7 +132,7 @@ public/
   ability-card/               the 3D ability card
   Guru-Charan-Resume.pdf
 supabase/
-  migrations/                 the enquiries table and the email trigger
+  migrations/                 the enquiries table, the email trigger and admin access
   functions/notify-enquiry/   emails me each new enquiry
 docs/
   resume/                     the résumé's source and how to rebuild the PDF
@@ -139,7 +149,9 @@ npm run dev        # http://localhost:3000
 
 Before pushing, `npm run check` runs the linter, the type checker and a production build.
 
-To point the Hire me form at your own Supabase project, create `.env.local`:
+To see the admin page's layout without signing in, open `/admin?preview` while the dev server is running. It shows sample enquiries, and works only in development.
+
+To point the Hire me form and the admin page at your own Supabase project, create `.env.local`:
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://<your-project>.supabase.co
@@ -155,6 +167,22 @@ The migrations in `supabase/migrations` create the `enquiries` table (visitors c
 | `RESEND_API_KEY` | required |
 | `NOTIFY_EMAIL` | optional: where the emails go |
 | `NOTIFY_FROM` | optional: the sender address |
+
+In your own project, also put your project's address in the trigger (`20261113153500_notify_on_new_enquiry.sql`), and turn off "Verify JWT" in the function's settings, because the trigger calls it without a token.
+
+## 🔑 Admin access
+
+Signing in isn't enough on its own: the login also has to be listed in the `admins` table. To add one:
+
+1. In the Supabase dashboard, open Authentication → Users and create a user with an email and password.
+2. In the SQL editor, add that user to the list:
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = '<the email you used>';
+```
+
+Then sign in at `/admin`. To take access away, delete that user's row from `admins`.
 
 ## 📄 Résumé
 
