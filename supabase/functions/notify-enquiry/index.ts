@@ -65,7 +65,7 @@ ${rows.map(([k, v]) => `<tr><td style="padding:6px 0;color:#8A7F7A;width:130px;v
 </table>
 <p style="margin:26px 0 0"><a href="mailto:${esc(e.email)}?subject=${encodeURIComponent("Re: your " + e.service + " enquiry")}" style="display:inline-block;background:#1A1818;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:bold">Reply to ${esc(e.name)}</a></p>
 </td></tr></table>
-<p style="font-size:12px;color:#8A7F7A;margin:16px 0 0">From the contact form on guru1315-portfolio.vercel.app · saved in Supabase → enquiries</p>
+<p style="font-size:12px;color:#8A7F7A;margin:16px 0 0">From the contact form on www.gurucharan.me · saved in Supabase → enquiries</p>
 </td></tr></table></body></html>`;
   return { subject, text, html };
 }

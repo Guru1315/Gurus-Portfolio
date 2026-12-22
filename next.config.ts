@@ -5,6 +5,20 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return ["/home", "/work", "/my-story"].map((source) => ({ source, destination: "/" }));
   },
+  // the private /admin dashboard: never indexed, never shown inside another site's frame, never sent as a referrer
+  async headers() {
+    return [
+      {
+        source: "/admin",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // the old Vercel address sends visitors (and search engines) to the custom domain, keeping the path and query;

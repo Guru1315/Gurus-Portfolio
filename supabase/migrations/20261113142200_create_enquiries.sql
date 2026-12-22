@@ -1,5 +1,6 @@
 -- Project enquiries sent from the portfolio's "Start a project" form.
--- Applied to the guru-portfolio Supabase project (ref gxmxuztfliirqaoeooyi, ap-south-1). Kept here as the record of the schema.
+-- Applied to the Supabase project created through Vercel (Storage -> supabase-cyclamen-house, ref qbfcgghodaxrvrfzljcj,
+-- ap-south-1). Kept here as the record of the schema.
 create table public.enquiries (
   id          uuid primary key default gen_random_uuid(),
   created_at  timestamptz not null default now(),
@@ -30,5 +31,11 @@ create policy "Visitors can send an enquiry"
   to anon, authenticated
   with check (status = 'new');
 
--- No select / update / delete policies: nobody can read or change enquiries with the public key.
-revoke select, update, delete on public.enquiries from anon, authenticated;
+-- No select / update / delete policies: nobody can read or change enquiries with the public key. Visitors can fill in
+-- only the form's own fields, never the internal ones (id, created_at, status and whatever is added later).
+revoke all on public.enquiries from anon, authenticated;
+grant insert (service, budget, currency, timeline, client_type, name, email, phone, website, project, fit)
+  on public.enquiries to anon, authenticated;
+
+-- the notify-enquiry Edge Function reads the row and marks it as notified with the service role
+grant select, update on public.enquiries to service_role;
