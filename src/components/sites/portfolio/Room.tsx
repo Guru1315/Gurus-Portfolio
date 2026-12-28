@@ -4,6 +4,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-location-assign-relative-destination */
 
 import { useEffect } from "react";
+import { Chat } from "./chat/Chat";
 import { site } from "./content";
 import { ROOMS, type RoomInfo, type World } from "./rooms";
 import { bindSoundButtons, tapSounds } from "./sfx";
@@ -382,6 +383,7 @@ export function Room({ room }: { room: RoomInfo }) {
           </p>
         </footer>
       </div>
+      <Chat room />
     </>
   );
 }

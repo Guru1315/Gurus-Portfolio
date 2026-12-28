@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Chat } from "./chat/Chat";
 import { enquiriesDb, site } from "./content";
 import { portfolioMarkup } from "./markup";
 import { initPortfolio } from "./runtime";
@@ -20,5 +21,10 @@ export function PortfolioPage() {
   }, []);
 
   // The runtime drives this markup directly (layers, canvases, springs), so React renders it once and leaves it alone.
-  return <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} />;
+  return (
+    <>
+      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} />
+      <Chat />
+    </>
+  );
 }

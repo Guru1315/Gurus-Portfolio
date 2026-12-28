@@ -33,15 +33,15 @@ export default function LegalPage() {
       <p className="eye">Privacy &amp; credits</p>
       <h1>Your privacy, and who made what.</h1>
       <p className="lead">
-        This site is a personal portfolio. It doesn&apos;t track you, sets no cookies, and doesn&apos;t collect anything about you unless you choose to
-        contact me.
+        This site is a personal portfolio. It sets no cookies, shows no ads and doesn&apos;t follow you around the web. I only learn who you are if
+        you choose to contact me.
       </p>
 
       <h2>Privacy notice</h2>
       <div className="box">
         <p>
-          <b>In short:</b> no analytics, no advertising, no tracking pixels and no cookies. The only thing this site remembers is whether you
-          prefer light or dark mode, and that stays in your browser.
+          <b>In short:</b> no advertising, no tracking pixels and no cookies. Page visits are counted anonymously. What you send with the Hire me
+          form or ask the chatbot is used only to answer you.
         </p>
       </div>
 
@@ -56,24 +56,36 @@ export default function LegalPage() {
 
       <h3>What this site stores on your device</h3>
       <p>
-        One thing, in your browser&apos;s local storage: your light or dark mode choice (key <code>site-mode</code>). It is not a cookie and it
-        never leaves your device. You can clear it any time from your browser settings.
+        Two choices, in your browser&apos;s local storage: light or dark mode (key <code>site-mode</code>) and whether sound effects are on (key{" "}
+        <code>site-sound</code>). While the tab is open it also keeps your chat with the chatbot (key <code>gc-chat</code>) and whether you have
+        seen the intro (key <code>intro-seen</code>); both disappear when you close the tab. None of these are cookies.
+        You can clear them any time from your browser settings.
       </p>
 
       <h3>Analytics</h3>
-      <p>This site uses no analytics or visitor-tracking service of any kind.</p>
+      <p>
+        This site uses Vercel Web Analytics to count page visits. It sets no cookies and doesn&apos;t identify you: I see totals such as which pages
+        were opened, which site linked to them, and the country, browser and type of device.
+      </p>
 
       <h3>When you contact me</h3>
       <p>
-        The &ldquo;Hire me&rdquo; form doesn&apos;t send anything itself. When you press &ldquo;Write the email&rdquo;, it opens your own email
-        app with a message to me filled in: your name, email address, phone number, company or website (if you give one), your answers to its
-        questions (the kind of work, start date and who the project is for) and your message. Nothing is sent until you press send
-        there; the message then travels through your email provider to my inbox (Gmail, run by Google).
+        When you press send on the &ldquo;Hire me&rdquo; form, your answers (the kind of work, start date and who the project is for), your name,
+        email address, phone number, company or website (if you give one) and your message are saved in my private database, run by Supabase.
+        Resend then emails me a copy, which arrives in my Gmail inbox (run by Google). I&apos;m the only one with access to that database. If saving fails, the form opens your own
+        email app instead, and nothing is sent until you press send there.
       </p>
       <p>
         I ask for your phone number so I can reach you quickly about your project. I will only call or message you about the enquiry you send,
         never for marketing. I use what you send only to reply to you and to discuss your project, keep it only as long as it is useful for our
         work together, and delete it if you ask.
+      </p>
+
+      <h3>When you ask the chatbot</h3>
+      <p>
+        Common questions are answered inside your browser and go nowhere else. Other questions are sent through this site&apos;s host to Qwen, an AI
+        model that runs on my own computer, over an encrypted connection provided by Tailscale. Neither the question nor the answer is saved there.
+        Please don&apos;t type personal details into the chat, and remember that an AI can make mistakes.
       </p>
 
       <h3>The hosting provider</h3>
@@ -123,7 +135,7 @@ export default function LegalPage() {
       <h2>No warranty</h2>
       <p>This site is provided for information about my work. I try to keep it accurate and up to date, but it is provided as is, without any guarantee.</p>
       <p className="small">
-        Last updated 13 November 2026. © 2026 {site.name}.
+        Last updated 28 December 2026. © 2026 {site.name}.
       </p>
     </main>
   );

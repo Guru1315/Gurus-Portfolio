@@ -51,6 +51,12 @@ A collectible-style card of my skills at [`/ability-card`](https://www.guruchara
 ### 💼 Hire me
 A four-question flow (what you need, who you are, when, and how to reach you) that saves each enquiry to a Supabase database and emails me the moment it arrives.
 
+### 💬 Ask about me
+A small chat bubble at the bottom of the home page and every room that knows my projects, skills and experience.
+
+- **Instant answers.** Common questions are answered in the browser from my site and résumé, with buttons that open the right door, the résumé or the Hire me form.
+- **Qwen for the rest.** Anything else goes to Qwen, an AI model running on my own laptop, which may use only facts from this site. When the laptop is off, the bubble still answers the common questions.
+
 ### 🔐 Admin page
 A private dashboard at `/admin`, behind a sign-in, where I follow up on each enquiry.
 
@@ -105,6 +111,7 @@ Off until you turn them on with the speaker button in the header, on the home pa
 | 3D | Three.js (WebGL) for the ability card |
 | Sound | The Web Audio API: every sound is synthesised in the browser |
 | Enquiries | Supabase (Postgres with row-level security), a Supabase Edge Function, Resend for email |
+| Chatbot | Ready answers in TypeScript, plus Qwen on [Ollama](https://ollama.com), reached through Tailscale Funnel |
 | Admin page | Supabase Auth for the sign-in, with row-level security deciding who can read enquiries |
 | Hosting | Vercel, deployed from `main`, on the custom domain [gurucharan.me](https://www.gurucharan.me) |
 
@@ -116,6 +123,7 @@ src/
     page.tsx                  home page
     [room]/page.tsx           one page per door (web-developer, ml-developer…)
     admin/                    the private enquiries dashboard
+    api/ask/                  passes the chatbot's harder questions to Qwen
     legal/                    the privacy page
     layout.tsx                site-wide metadata and share images
     robots.ts, sitemap.ts
@@ -125,12 +133,15 @@ src/
     markup.ts                 the home page's HTML
     runtime.js                everything that moves: doors, calendar, monogram colour reveal (or the portrait reveal, when a photo is set), lamp, form, scroll
     sfx.ts                    the sound effects and the speaker button
+    chat/                     the chat bubble, and what it knows about me (knowledge.ts)
     Room.tsx, room.css        the room pages
     portfolio.css             the home page's styles
 public/
   sites/portfolio/            project screenshots, design work, card images, fonts
   ability-card/               the 3D ability card
   Guru-Charan-Resume.pdf
+scripts/
+  qwen-bridge.mjs             lets the live site use Qwen on my laptop
 supabase/
   migrations/                 the enquiries table, the email trigger and admin access
   functions/notify-enquiry/   emails me each new enquiry
@@ -169,6 +180,20 @@ The migrations in `supabase/migrations` create the `enquiries` table (visitors c
 | `NOTIFY_FROM` | optional: the sender address |
 
 In your own project, also put your project's address in the trigger (`20261113153500_notify_on_new_enquiry.sql`), and turn off "Verify JWT" in the function's settings, because the trigger calls it without a token.
+
+## 💬 Chatbot and Qwen
+
+What the chatbot knows is in `src/components/sites/portfolio/chat/knowledge.ts`. Projects are read from `rooms.ts`, so they stay up to date; edit the rest there when my details change.
+
+To let the live site use Qwen, keep these running on the laptop:
+
+```bash
+ollama pull qwen3:4b                                            # once
+npm run qwen                                                    # the helper that talks to Ollama
+tailscale funnel --bg --https=8443 http://127.0.0.1:8787        # once: gives the helper a public address
+```
+
+The helper accepts requests only from this project's production site, checked with the pass Vercel signs for each one, so there is no key to keep. It answers one question at a time, at most 60 an hour, and saves none of them. To try Qwen while developing, run `node scripts/qwen-bridge.mjs --test` next to `npm run dev`.
 
 ## 🔑 Admin access
 
