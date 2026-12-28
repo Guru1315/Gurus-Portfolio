@@ -37,6 +37,7 @@ export function Chat({ room = false }: { room?: boolean }) {
   const [awake, setAwake] = useState<boolean | null>(null);
   const [draft, setDraft] = useState("");
   const [atTop, setAtTop] = useState(!room);
+  const [greet, setGreet] = useState(false);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -48,7 +49,7 @@ export function Chat({ room = false }: { room?: boolean }) {
     if (box && asked?.length) box.scrollTo({ top: asked[asked.length - 1].offsetTop - 16 });
   }, [msgs, busy, open]);
 
-  // over the hero it stands above the status strip with its label; further down it is just a small round button
+  // over the hero the little door stands on the line of the status strip; further down it drops to the corner
   useEffect(() => {
     const strip = document.querySelector(".hero__bar");
     if (!strip) return;
@@ -56,6 +57,13 @@ export function Chat({ room = false }: { room?: boolean }) {
     io.observe(strip);
     return () => io.disconnect();
   }, []);
+
+  // on the home page the little door says what it is for, once, after the page has opened
+  useEffect(() => {
+    if (room) return;
+    const timers = [setTimeout(() => setGreet(true), 4500), setTimeout(() => setGreet(false), 10000)];
+    return () => timers.forEach(clearTimeout);
+  }, [room]);
 
   const save = (next: Msg[]) => {
     setMsgs(next);
@@ -133,7 +141,7 @@ export function Chat({ room = false }: { room?: boolean }) {
   const last = msgs.at(-1);
 
   return (
-    <div className={room ? "gcc gcc--room" : "gcc"} data-open={open || undefined} data-top={atTop || undefined}>
+    <div className={room ? "gcc gcc--room" : "gcc"} data-open={open || undefined} data-top={atTop || undefined} data-greet={greet || undefined}>
       {open && (
         <section className="gcc__panel" role="dialog" aria-label="Ask about Guru" onKeyDown={(e) => e.key === "Escape" && (e.stopPropagation(), hide())}>
           <header className="gcc__head">
@@ -185,11 +193,13 @@ export function Chat({ room = false }: { room?: boolean }) {
       )}
 
       <button ref={button} type="button" className="gcc__btn" aria-expanded={open} aria-label={open ? "Close chat" : "Ask about Guru"} onClick={() => (open ? hide() : show())}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.2 0-2.3-.2-3.3-.7L4 20l1.6-4.6A7.5 7.5 0 1 1 20 11.5Z" />
-          <path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01" strokeWidth="2.4" />
-        </svg>
-        <span aria-hidden="true">Ask about me</span>
+        <span className="gcc__door" aria-hidden="true">
+          <i className="gcc__glow" />
+          <i className="gcc__lit" />
+          <i className="gcc__leaf" />
+          <i className="gcc__say"><b /><b /><b /></i>
+        </span>
+        <span className="gcc__tip" aria-hidden="true">Ask about me</span>
       </button>
     </div>
   );
