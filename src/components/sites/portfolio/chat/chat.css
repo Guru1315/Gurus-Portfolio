@@ -96,6 +96,16 @@ html[data-mode="dark"] .gcc__glow{opacity:.95}
 .gcc .gcc__form button{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--c-hot);color:var(--c-hot-fg);flex:none;transition:opacity .2s ease}
 .gcc .gcc__form button:disabled{opacity:.4;cursor:default}
 
+/* below desktop width the hero's buttons reach the left edge, so the door stands low on the right, and steps up when
+   the back-to-top button needs that corner */
+@media (max-width:1023.98px){
+  .gcc{left:auto;right:max(1.25rem,env(safe-area-inset-right))}
+  body:has(.totop.show) .gcc{translate:0 -3.9rem}
+  .gcc .gcc__btn{font-size:clamp(13px,.875rem,15px)}   /* rem follows the screen's width here; the door stays small */
+  body .gcc[data-open][data-open]{translate:none}
+  .gcc__panel{transform-origin:100% 100%}
+  .gcc__tip{left:auto;right:calc(100% + .6em);transform:translateX(.5em)}
+}
 @media (max-width:767.98px){
   .gcc[data-open]{translate:none;inset:auto .75rem max(.75rem,env(safe-area-inset-bottom));z-index:71}
   .gcc__panel{width:auto;height:min(32rem,calc(100dvh - 5.5rem))}
