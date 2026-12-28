@@ -87,25 +87,28 @@ async function answer(ask, res) {
   }
 }
 
+async function handle(req, res) {
+  if (!(await fromTheSite(req))) return res.writeHead(401).end();
+  if (req.method === "GET" && req.url === "/up") {
+    const ok = await fetch(OLLAMA, { signal: AbortSignal.timeout(1500) }).then((r) => r.ok, () => false);
+    if (ok) warm();
+    return res.writeHead(ok ? 200 : 503).end();
+  }
+  if (req.method !== "POST" || req.url !== "/ask") return res.writeHead(404).end();
+
+  let body = "";
+  for await (const c of req) if ((body += c).length > MAX_BODY) return res.writeHead(413).end();
+  let ask;
+  try { ask = JSON.parse(body); } catch { return res.writeHead(400).end(); }
+
+  answered = answered.filter((t) => Date.now() - t < 3_600_000);
+  if (waiting > MAX_WAITING || answered.length >= MAX_PER_HOUR) return res.writeHead(429).end();
+  answered.push(Date.now());
+  waiting++;
+  line = line.then(() => answer(ask, res)).finally(() => waiting--);   // one answer at a time
+}
+
 http
-  .createServer(async (req, res) => {
-    if (!(await fromTheSite(req))) return res.writeHead(401).end();
-    if (req.method === "GET" && req.url === "/up") {
-      const ok = await fetch(OLLAMA, { signal: AbortSignal.timeout(1500) }).then((r) => r.ok, () => false);
-      if (ok) warm();
-      return res.writeHead(ok ? 200 : 503).end();
-    }
-    if (req.method !== "POST" || req.url !== "/ask") return res.writeHead(404).end();
-
-    let body = "";
-    for await (const c of req) if ((body += c).length > MAX_BODY) return res.writeHead(413).end();
-    let ask;
-    try { ask = JSON.parse(body); } catch { return res.writeHead(400).end(); }
-
-    answered = answered.filter((t) => Date.now() - t < 3_600_000);
-    if (waiting > MAX_WAITING || answered.length >= MAX_PER_HOUR) return res.writeHead(429).end();
-    answered.push(Date.now());
-    waiting++;
-    line = line.then(() => answer(ask, res)).finally(() => waiting--);   // one answer at a time
-  })
+  // a connection that drops half way must not take the helper down with it
+  .createServer((req, res) => handle(req, res).catch(() => res.destroy()))
   .listen(PORT, "127.0.0.1", () => console.log(`${MODEL} is ready for ${TEST ? "testing on this computer" : "www.gurucharan.me"} (port ${PORT}). Close this window to stop.`));
