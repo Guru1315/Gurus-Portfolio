@@ -25,9 +25,10 @@ function tooMany(req: Request) {
   return false;
 }
 
-/** Is Qwen awake? Asked when the bubble opens, which also gives the laptop a head start on loading the model. */
+/** Is Qwen awake? Asked when the bubble opens, which also gives the laptop a head start on loading the model. The first
+    connection after a quiet spell can take several seconds. */
 export async function GET(req: Request) {
-  const awake = await fetch(`${BRIDGE}/up`, { headers: pass(req), cache: "no-store", signal: AbortSignal.timeout(4000) }).then((r) => r.ok, () => false);
+  const awake = await fetch(`${BRIDGE}/up`, { headers: pass(req), cache: "no-store", signal: AbortSignal.timeout(9000) }).then((r) => r.ok, () => false);
   return Response.json({ awake }, { headers: { "Cache-Control": "no-store" } });
 }
 
