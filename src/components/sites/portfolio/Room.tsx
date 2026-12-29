@@ -315,7 +315,7 @@ export function Room({ room }: { room: RoomInfo }) {
               Need something built?<span>Let&apos;s make it happen.</span>
             </h2>
             <p className="sf__p">
-              I&apos;m available for work: websites, apps, interfaces and visual content. Tell me what you need and I&apos;ll get back to you within a day.
+              I&apos;m available for work: websites, apps, interfaces and visual content. Tell me what you need and I&apos;ll get back to you within one business day.
             </p>
             <div className="sf__cta">
               <button className="sf__btn" data-nav="contact">

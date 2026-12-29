@@ -279,7 +279,7 @@ ${c.timeline.map(chapter).join("\n")}
   <div class="sf__in">
     <p class="sf__eye"><i></i>Available for new work</p>
     <h2 class="sf__h" id="sfTitle">Need something built?<span>Let's make it happen.</span></h2>
-    <p class="sf__p">I'm available for work: websites, apps, interfaces and visual content. Tell me what you need and I'll get back to you within a day.</p>
+    <p class="sf__p">I'm available for work: websites, apps, interfaces and visual content. Tell me what you need and I'll get back to you within one business day.</p>
     <div class="sf__cta">
       <button class="sf__btn" data-contact>Hire me <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
       <button class="sf__ghost" data-go="works">See my work</button>
