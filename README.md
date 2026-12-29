@@ -17,7 +17,7 @@ Web development, AI projects, machine learning, UI/UX and graphic design, each b
 
 <br/><br/>
 
-<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: 'Hi, I'm Guru. I am a…' with a flip calendar of roles, Hire me, See my work and Download CV buttons, my photo beside them, and a tiny open door in the corner labelled Ask about me"/></a>
+<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: 'Hi, I'm Guru. I am a…' with a flip calendar of roles, Hire me, See my work and Download CV buttons, my photo beside them, and a small smiling robot in the corner labelled Ask about me"/></a>
 
 </div>
 
@@ -52,7 +52,7 @@ A collectible-style card of my skills at [`/ability-card`](https://www.guruchara
 A four-question flow (what you need, who you are, when, and how to reach you) that saves each enquiry to a Supabase database and emails me the moment it arrives.
 
 ### 💬 Ask about me
-A tiny door stands in the corner of the home page and every room, ajar, with light behind it and something to say. Point at it and it swings open; click it to chat with an assistant that knows my projects, skills and experience.
+A small robot sits in the corner of the home page and every room. It blinks, watches your cursor and smiles when you point at it; click it to chat with an assistant that knows my projects, skills and experience.
 
 - **Instant answers.** Common questions are answered in the browser from my site and résumé, with buttons that open the right door, the résumé or the Hire me form.
 - **Qwen for the rest.** Anything else goes to Qwen, an AI model running on my own laptop, which may use only facts from this site. When the laptop is off, the chat still answers the common questions.
@@ -133,7 +133,7 @@ src/
     markup.ts                 the home page's HTML
     runtime.js                everything that moves: doors, calendar, the photo (or the GC initials without one), lamp, form, scroll
     sfx.ts                    the sound effects and the speaker button
-    chat/                     the little door, the chat, and what it knows about me (knowledge.ts)
+    chat/                     the robot button, the chat, and what it knows about me (knowledge.ts)
     Room.tsx, room.css        the room pages
     portfolio.css             the home page's styles
 public/

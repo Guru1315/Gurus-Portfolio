@@ -49,7 +49,7 @@ export function Chat({ room = false }: { room?: boolean }) {
     if (box && asked?.length) box.scrollTo({ top: asked[asked.length - 1].offsetTop - 16 });
   }, [msgs, busy, open]);
 
-  // over the hero the little door stands on the line of the status strip; further down it drops to the corner
+  // over the hero the robot sits on the line of the status strip; further down it drops to the corner
   useEffect(() => {
     const strip = document.querySelector(".hero__bar");
     if (!strip) return;
@@ -58,7 +58,7 @@ export function Chat({ room = false }: { room?: boolean }) {
     return () => io.disconnect();
   }, []);
 
-  // on the home page the little door says what it is for, once, after the page has opened
+  // on the home page the robot says what it is for, once, after the page has opened
   useEffect(() => {
     if (room) return;
     const timers = [setTimeout(() => setGreet(true), 4500), setTimeout(() => setGreet(false), 10000)];
@@ -193,15 +193,59 @@ export function Chat({ room = false }: { room?: boolean }) {
       )}
 
       <button ref={button} type="button" className="gcc__btn" aria-expanded={open} aria-label={open ? "Close chat" : "Ask about Guru"} onClick={() => (open ? hide() : show())}>
-        <span className="gcc__door" aria-hidden="true">
-          <i className="gcc__glow" />
-          <i className="gcc__lit" />
-          <i className="gcc__leaf" />
-          <i className="gcc__say"><b /><b /><b /></i>
-        </span>
+        <Robot />
         <span className="gcc__tip" aria-hidden="true">Ask about me</span>
       </button>
     </div>
+  );
+}
+
+/** The button's face: a small robot that blinks, tilts its head and watches the cursor; it smiles when you point at it. */
+function Robot() {
+  const eyes = useRef<SVGGElement>(null);
+
+  useEffect(() => {
+    if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+    let frame = 0;
+    const look = (e: PointerEvent) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const box = eyes.current?.ownerSVGElement?.getBoundingClientRect();
+        if (!box?.width) return;
+        const x = e.clientX - box.left - box.width / 2, y = e.clientY - box.top - box.height / 2;
+        const far = Math.hypot(x, y) || 1, reach = Math.min(far / 60, 1) * 3.2;   // how far the eyes move, in the drawing's units
+        eyes.current!.style.transform = `translate(${((x / far) * reach).toFixed(2)}px, ${((y / far) * reach * 0.8).toFixed(2)}px)`;
+      });
+    };
+    addEventListener("pointermove", look, { passive: true });
+    return () => {
+      removeEventListener("pointermove", look);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <svg className="gcc__bot" viewBox="0 0 64 60" fill="none" strokeLinecap="round" aria-hidden="true">
+      <g className="gcc__head-tilt">
+        <path d="M32 13V7" stroke="#B9AFA8" strokeWidth="2.6" />
+        <circle className="gcc__lamp" cx="32" cy="5.5" r="3.6" fill="#F2A14A" />
+        <rect x="4" y="28" width="7" height="14" rx="3.5" fill="#A4552C" />
+        <rect x="53" y="28" width="7" height="14" rx="3.5" fill="#A4552C" />
+        <rect x="8" y="12" width="48" height="43" rx="17" fill="#FBF7F2" />
+        <path d="M8 40v-1c4 7 13 10 24 10s20-3 24-10v1c0 9-7 15-17 15H25C15 55 8 49 8 40Z" fill="#E2D7CD" />
+        <rect x="13.5" y="19" width="37" height="26" rx="12" fill="#1D1A1A" />
+        <path d="M19 23c4-2 11-2.5 17-2" stroke="#fff" strokeOpacity=".22" strokeWidth="1.8" />
+        <g ref={eyes} className="gcc__eyes">
+          <g className="gcc__open" fill="#FFC46B">
+            <rect x="21.5" y="26.5" width="6.6" height="10" rx="3.3" />
+            <rect x="35.9" y="26.5" width="6.6" height="10" rx="3.3" />
+          </g>
+          <path className="gcc__happy" d="M20.8 33.5c1.6-5 6.4-5 8 0M35.2 33.5c1.6-5 6.4-5 8 0" stroke="#FFC46B" strokeWidth="3" />
+        </g>
+        <path d="M28.5 40.5c2 1.8 5 1.8 7 0" stroke="#FFC46B" strokeWidth="1.9" />
+      </g>
+    </svg>
   );
 }
 
