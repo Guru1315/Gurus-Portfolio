@@ -17,14 +17,14 @@ Web development, AI projects, machine learning, UI/UX and graphic design, each b
 
 <br/><br/>
 
-<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: 'Hi, I'm Guru. I am a…' with a flip calendar of roles, Hire me, See my work and Download CV buttons, large GC initials filling with colour under the cursor, and a tiny open door in the corner labelled Ask about me"/></a>
+<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: 'Hi, I'm Guru. I am a…' with a flip calendar of roles, Hire me, See my work and Download CV buttons, my photo beside them, and a tiny open door in the corner labelled Ask about me"/></a>
 
 </div>
 
 ## ✨ What's inside
 
 ### 🏠 Home
-- **A GC monogram.** Large outlined initials beside the greeting that fill with colour wherever the cursor passes (or a finger drags), with one sweep of colour on load. They stand in for the portrait: set `portrait` in `content.ts` to bring a black-and-white photo back, which turns colour under the cursor in the same way. The initials themselves are `monogram`.
+- **Me, front and centre.** My photo stands beside the greeting, cut out of its background, in light and dark mode. To change it, set `portrait` in `content.ts`; with `portrait` set to `null`, large GC initials (`monogram`) take its place and fill with colour under the cursor.
 - **A flip calendar of roles.** "I am a…" flips through Web Developer, AI Developer, ML Developer, UI/UX Designer and Graphic Designer, like a desk calendar.
 - **A lamp you can pull.** Tug the hanging cord to switch between light and dark mode.
 - **A page loader made of doors.** The doors' colours stack up while the page loads, then slide apart to open it.
@@ -98,7 +98,7 @@ Off until you turn them on with the speaker button in the header, on the home pa
 </tr>
 <tr>
 <td><img src="docs/readme/story.jpg" alt="My story: a timeline starting at 2026 with Google Developers Group On Campus"/></td>
-<td align="center"><img src="docs/readme/card.jpg" width="62%" alt="The 3D ability card: Guru Charan, gold GC initials in the window, with Web Development 90, UI/UX Design 85, ML Development 85 and AI Development 75"/></td>
+<td align="center"><img src="docs/readme/card.jpg" width="62%" alt="The 3D ability card: Guru Charan, with my photo in the window, with Web Development 90, UI/UX Design 85, ML Development 85 and AI Development 75"/></td>
 </tr>
 </table>
 
@@ -131,7 +131,7 @@ src/
     content.ts                my details, roles and timeline
     rooms.ts                  every room and its projects
     markup.ts                 the home page's HTML
-    runtime.js                everything that moves: doors, calendar, monogram colour reveal (or the portrait reveal, when a photo is set), lamp, form, scroll
+    runtime.js                everything that moves: doors, calendar, the photo (or the GC initials without one), lamp, form, scroll
     sfx.ts                    the sound effects and the speaker button
     chat/                     the little door, the chat, and what it knows about me (knowledge.ts)
     Room.tsx, room.css        the room pages

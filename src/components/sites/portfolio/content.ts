@@ -1,8 +1,6 @@
 // Everything personal on the page lives here. Swap these placeholders for your own details.
-// Photos: the hero photo is off (portrait: null below). To add one, put a black & white and a colour cut-out
-// (801×1033, transparent background, figure standing on the bottom edge) in public/sites/portfolio/ and set
-// portrait. The ability card's photo is public/sites/portfolio/card/win_sub.webp and, for the 3D card,
-// public/ability-card/assets/subject.webp (both show the gold GC monogram for now).
+// Photos: the hero photo is a cut-out with a transparent background, standing on its bottom edge (portrait below). The
+// ability card's photo is public/sites/portfolio/card/win_sub.webp and, for the 3D card, public/ability-card/assets/subject.webp.
 
 export type Chapter = {
   /** Four-digit year the odometer rolls to while this chapter is in view. */
@@ -21,8 +19,8 @@ export type SiteContent = {
   url: string;
   title: string;
   description: string;
-  /** Hero photo: black & white shown by default, colour revealed under the cursor. null hides the photo. */
-  portrait: { bw: string; colour: string } | null;
+  /** Hero photo and its size; reveal is an optional second version, the same size, shown under the cursor. null shows the monogram instead. */
+  portrait: { photo: string; reveal?: string; width: number; height: number } | null;
   /** Initials drawn large in the hero while there is no portrait; they take colour under the cursor. */
   monogram: string;
   timeline: Chapter[];
@@ -36,9 +34,7 @@ export const site: SiteContent = {
   title: "Guru Charan — Web, AI & ML Developer · UI/UX Designer",
   description:
     "Guru Charan is a web, AI and ML developer and UI/UX designer: 3D websites, AI agents and RAG apps, machine-learning models and brand design, built end to end.",
-  // No photo for now. To add one, set e.g.
-  // { bw: "/sites/portfolio/portrait-bw.webp", colour: "/sites/portfolio/portrait-colour.webp" }
-  portrait: null,
+  portrait: { photo: "/sites/portfolio/portrait.webp", width: 1080, height: 1137 },
   monogram: "GC",
   timeline: [
     {

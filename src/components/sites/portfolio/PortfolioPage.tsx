@@ -15,7 +15,7 @@ export function PortfolioPage() {
       name: site.name,
       firstName: site.firstName,
       email: site.email,
-      colourPortrait: site.portrait?.colour ?? null,
+      colourPortrait: site.portrait?.reveal ?? null,
       enquiries: enquiriesDb,
     });
   }, []);

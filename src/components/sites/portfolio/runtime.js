@@ -445,9 +445,9 @@ function liquidReveal(stage, canvas, afterSrc, { brushRadius = 143, decay = 0.01
   measure();
 }
 if (!$('#figCanvas')){
-  // no photo on the page (site.portrait is null): nothing to reveal
+  // no second version of the photo (or no photo at all): nothing to reveal
 } else if (matchMedia('(max-width: 1023.98px), (hover: none)').matches){
-  $('#figCanvas')?.remove();                                     // touch screens: the black & white photo, no reveal
+  $('#figCanvas')?.remove();                                     // touch screens: the photo as it is, no reveal
 } else liquidReveal($('#fig'), $('#figCanvas'), COLOUR_SRC);
 
 /* ---------- Monogram (no photo): big outlined initials that take colour where the cursor passes ---------- */
