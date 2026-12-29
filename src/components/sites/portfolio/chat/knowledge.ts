@@ -31,10 +31,11 @@ const list = (names: string[]) => (names.length < 2 ? names.join("") : `${names.
 const titles = (slug: string) => list(ROOMS.find((r) => r.slug === slug)!.projects.map((p) => p.title));
 
 const SKILLS: Record<string, string[]> = {
-  "AI and LLMs": ["Agentic AI", "RAG", "LLMs", "LLMOps", "Fine-tuning", "LangChain", "LangGraph", "Claude Agent SDK", "MCP", "PyTorch", "FastAPI"],
+  "AI and LLMs": ["Agentic AI", "RAG", "LLMs", "LLMOps", "Fine-tuning", "LangChain", "LangGraph", "Claude Agent SDK", "OpenAI Agents SDK", "MCP", "Gemini", "Ollama", "n8n", "Flowise", "PyTorch", "FastAPI"],
   "machine learning": ["scikit-learn", "XGBoost", "Keras", "pandas", "NumPy"],
-  engineering: ["Python", "JavaScript", "TypeScript", "C++", "Rust", "HTML", "SQL", "React", "Next.js", "Node.js", "Three.js", "Git", "GitHub", "Docker", "Kubernetes", "MongoDB", "PostgreSQL", "Hugging Face", "Blender", "Higgsfield", "Excel"],
-  design: ["Figma", "Framer"],
+  engineering: ["Python", "JavaScript", "TypeScript", "C++", "Rust", "HTML", "SQL", "React", "Next.js", "Node.js", "Three.js", "Git", "GitHub", "Docker", "Kubernetes", "Supabase", "PostgreSQL", "pgvector", "Qdrant", "MongoDB", "Hugging Face"],
+  design: ["Figma", "Framer", "Blender", "Higgsfield"],
+  office: ["Excel"],
 };
 
 const WRITTEN: Topic[] = [
