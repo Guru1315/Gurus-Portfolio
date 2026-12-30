@@ -60,6 +60,8 @@ A small robot sits in the corner of the home page and every room. It blinks, wat
 ### 📲 Install it as an app
 The site installs on a phone or computer and opens in its own window, with its own icon.
 
+<img src="docs/readme/install.jpg" width="100%" alt="The Install my portfolio card, with Not now and Install buttons, at the bottom of the home page on a laptop and on a phone, and the app's offline page: The doors are shut"/>
+
 - **It asks by itself.** A small card slides in on the home page and in every room, and its Install button opens the browser's install box. After "Not now" it stays quiet for a week (`QUIET_DAYS` in `install/Install.tsx`), and it stops once the app is installed in that browser. It steps aside while the chat is open or one of the page's buttons is underneath it.
 - **On iPhone and iPad**, where websites can't open an install box, the card shows where to find Add to Home Screen.
 - **Offline**, the app shows a small "The doors are shut" page and reopens when the connection is back.
