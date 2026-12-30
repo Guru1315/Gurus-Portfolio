@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1A1818">
+<title>You're offline · Guru Charan</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:16px;padding:32px;text-align:center;background:#1A1818;color:#E8E4E0;font:16px/1.6 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{width:112px;height:auto;margin-bottom:8px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em}
+p{max-width:34ch;color:rgba(232,228,224,.72)}
+a{color:#E8A47F}
+button{min-height:48px;margin-top:8px;padding:0 28px;border:0;border-radius:999px;background:#E8E4E0;color:#1A1818;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+:focus-visible{outline:2px solid #E8A47F;outline-offset:3px}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 280 370" aria-hidden="true">
+<path d="M0 370V140a140 140 0 0 1 280 0v230Z" fill="#F2EFEC"/>
+<path d="M24 370V140a116 116 0 0 1 232 0v230Z" fill="#A4552C"/>
+<rect x="166" y="205" width="66" height="19" rx="9.5" fill="#D9AE5C"/><circle cx="222" cy="214.5" r="17" fill="#D9AE5C"/>
+</svg>
+<h1>The doors are shut</h1>
+<p>You're offline. They open again as soon as you have a connection.</p>
+<button type="button" onclick="location.reload()">Try again</button>
+<script>addEventListener("online", function () { location.reload(); });</script>
+</body>
+</html>

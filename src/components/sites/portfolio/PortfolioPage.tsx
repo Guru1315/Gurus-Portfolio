@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Chat } from "./chat/Chat";
 import { enquiriesDb, site } from "./content";
+import { Install } from "./install/Install";
 import { portfolioMarkup } from "./markup";
 import { initPortfolio } from "./runtime";
 import "./portfolio.css";
@@ -25,6 +26,7 @@ export function PortfolioPage() {
     <>
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} />
       <Chat />
+      <Install />
     </>
   );
 }

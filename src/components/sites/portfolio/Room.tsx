@@ -6,6 +6,7 @@
 import { useEffect } from "react";
 import { Chat } from "./chat/Chat";
 import { site } from "./content";
+import { Install } from "./install/Install";
 import { ROOMS, type RoomInfo, type World } from "./rooms";
 import { bindSoundButtons, tapSounds } from "./sfx";
 import "./room.css";
@@ -384,6 +385,7 @@ export function Room({ room }: { room: RoomInfo }) {
         </footer>
       </div>
       <Chat room />
+      <Install room />
     </>
   );
 }

@@ -57,6 +57,13 @@ A small robot sits in the corner of the home page and every room. It blinks, wat
 - **Instant answers.** Common questions are answered in the browser from my site and résumé, with buttons that open the right door, the résumé or the Hire me form.
 - **Qwen for the rest.** Anything else goes to Qwen, an AI model running on my own laptop, which may use only facts from this site. When the laptop is off, the chat still answers the common questions.
 
+### 📲 Install it as an app
+The site installs on a phone or computer and opens in its own window, with its own icon.
+
+- **It asks by itself.** A small card slides in on the home page and in every room, and its Install button opens the browser's install box. After "Not now" it stays quiet for a week (`QUIET_DAYS` in `install/Install.tsx`), and it stops once the app is installed in that browser.
+- **On iPhone and iPad**, where websites can't open an install box, the card shows where to find Add to Home Screen.
+- **Offline**, the app shows a small "The doors are shut" page and reopens when the connection is back.
+
 ### 🔐 Admin page
 A private dashboard at `/admin`, behind a sign-in, where I follow up on each enquiry.
 
@@ -126,6 +133,7 @@ src/
     api/ask/                  passes the chatbot's harder questions to Qwen
     legal/                    the privacy page
     layout.tsx                site-wide metadata and share images
+    manifest.ts               the installed app's name, icons and screenshots
     robots.ts, sitemap.ts
   components/sites/portfolio/
     content.ts                my details, roles and timeline
@@ -134,11 +142,14 @@ src/
     runtime.js                everything that moves: doors, calendar, the photo (or the GC initials without one), lamp, form, scroll
     sfx.ts                    the sound effects and the speaker button
     chat/                     the robot button, the chat, and what it knows about me (knowledge.ts)
+    install/                  the card that offers the app
     Room.tsx, room.css        the room pages
     portfolio.css             the home page's styles
 public/
   sites/portfolio/            project screenshots, design work, card images, fonts
   ability-card/               the 3D ability card
+  app/                        the app's icons and screenshots
+  sw.js, offline.html         what the app shows without a connection
   Guru-Charan-Resume.pdf
 scripts/
   qwen-bridge.mjs             lets the live site use Qwen on my laptop

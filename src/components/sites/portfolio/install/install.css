@@ -1,0 +1,28 @@
+/* The install card. Its own colours, like the chat's, and sized in px because rem follows the screen on the home page but not in the rooms. */
+.inst{--i-bg:#F0ECE9;--i-fg:#1A1818;--i-soft:rgba(26,24,24,.7);--i-line:rgba(26,24,24,.14);--i-go:#A4552C;--i-go-fg:#FFF8F1;--i-hover:#E2DCD7;
+  position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:72;box-sizing:border-box;max-width:calc(100vw - 140px);   /* one low row, clear of the hero's buttons and the robot */
+  display:grid;grid-template-columns:44px minmax(0,236px) auto;gap:12px;align-items:center;padding:12px;border-radius:20px;background:var(--i-bg);color:var(--i-fg);
+  font-family:'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 30px 70px -20px rgba(0,0,0,.55),0 0 0 1px var(--i-line);animation:inst-in .6s cubic-bezier(.16,1,.3,1)}
+html[data-mode="dark"] .inst{--i-bg:#221F1F;--i-fg:#E8E4E0;--i-soft:rgba(232,228,224,.72);--i-line:rgba(232,228,224,.16);--i-hover:#312B2B}
+@keyframes inst-in{from{opacity:0;transform:translateY(24px)}}
+.inst img{display:block;width:100%;height:auto}
+.inst h2{margin:0;font-size:16px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.inst p{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--i-soft)}
+.inst p b{font-weight:600;color:var(--i-fg)}
+.inst p svg{display:inline-block;width:17px;height:17px;vertical-align:-3px;color:var(--i-fg)}
+.inst__acts{display:flex;gap:4px}
+.inst button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:inherit;font:600 14px/1 'Onest',ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background .2s ease}
+.inst button:only-child{background:var(--i-hover)}
+.inst .inst__go{padding:0 26px;background:var(--i-go);color:var(--i-go-fg)}
+@media (hover:hover){.inst button:hover{background:var(--i-hover)}.inst .inst__go:hover{background:#8A4320}}
+.inst :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+@media (max-width:767.98px){
+  .inst{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:none;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:16px}
+  .inst__acts{grid-column:1/-1;gap:8px}
+  .inst__acts button{flex:1}
+  /* the card and the chat share the bottom of the screen: an open chat comes first, and the robot waits behind the card */
+  body:has(.gcc[data-open]) .inst{display:none}
+  body:has(.inst) .gcc:not([data-open]){visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){.inst{animation:none}}
