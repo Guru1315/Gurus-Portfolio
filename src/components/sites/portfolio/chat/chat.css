@@ -69,6 +69,7 @@ body .gcc[data-open][data-open]{translate:none}
 
 /* below desktop width rem follows the screen's width; the robot stays small */
 @media (max-width:1023.98px){.gcc .gcc__btn{font-size:clamp(13.5px,1rem,15px)}}
+@media (max-width:1023.98px){.sf .sf__in{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}   /* the robot's own space under the footer's last links */
 @media (max-width:767.98px){
   .gcc[data-open]{translate:none;inset:auto .75rem max(.75rem,env(safe-area-inset-bottom));z-index:71}
   .gcc__panel{width:auto;height:min(32rem,calc(100dvh - 5.5rem))}

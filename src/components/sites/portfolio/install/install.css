@@ -2,7 +2,11 @@
 .inst{--i-bg:#F0ECE9;--i-fg:#1A1818;--i-soft:rgba(26,24,24,.7);--i-line:rgba(26,24,24,.14);--i-go:#A4552C;--i-go-fg:#FFF8F1;--i-hover:#E2DCD7;
   position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:72;box-sizing:border-box;max-width:calc(100vw - 140px);   /* one low row, clear of the hero's buttons and the robot */
   display:grid;grid-template-columns:44px minmax(0,236px) auto;gap:12px;align-items:center;padding:12px;border-radius:20px;background:var(--i-bg);color:var(--i-fg);
-  font-family:'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 30px 70px -20px rgba(0,0,0,.55),0 0 0 1px var(--i-line);animation:inst-in .6s cubic-bezier(.16,1,.3,1)}
+  font-family:'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 30px 70px -20px rgba(0,0,0,.55),0 0 0 1px var(--i-line);transition:opacity .2s ease,visibility .2s;animation:inst-in .6s cubic-bezier(.16,1,.3,1)}
+.inst--room{left:auto;right:96px}   /* in a room the left corner belongs to "Back to the doors", so it sits beside the robot */
+body:has(.inst--room:not([data-wait])) .gcc .gcc__tip{opacity:0}
+/* out of the way: one of the page's buttons is underneath (Install.tsx), or the chat is open */
+.inst[data-wait],body:has(.gcc[data-open]) .inst{visibility:hidden;opacity:0;animation:none}
 html[data-mode="dark"] .inst{--i-bg:#221F1F;--i-fg:#E8E4E0;--i-soft:rgba(232,228,224,.72);--i-line:rgba(232,228,224,.16);--i-hover:#312B2B}
 @keyframes inst-in{from{opacity:0;transform:translateY(24px)}}
 .inst img{display:block;width:100%;height:auto}
@@ -18,11 +22,16 @@ html[data-mode="dark"] .inst{--i-bg:#221F1F;--i-fg:#E8E4E0;--i-soft:rgba(232,228
 .inst :focus-visible{outline:2px solid currentColor;outline-offset:2px}
 
 @media (max-width:767.98px){
-  .inst{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:none;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:16px}
-  .inst__acts{grid-column:1/-1;gap:8px}
-  .inst__acts button{flex:1}
-  /* the card and the chat share the bottom of the screen: an open chat comes first, and the robot waits behind the card */
-  body:has(.gcc[data-open]) .inst{display:none}
-  body:has(.inst) .gcc:not([data-open]){visibility:hidden}
+  .inst{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:none;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:10px;border-radius:18px}
+  .inst h2{font-size:15px;line-height:1.25}
+  .inst p{font-size:13px;line-height:1.4}
+  .inst:has(.inst__go) p{display:none}   /* one low row, so the page behind stays usable */
+  .inst__acts{gap:0}
+  .inst button{padding:0 12px}
+  .inst .inst__go{padding:0 18px}
+  /* no room for both at the bottom of a phone, so the robot waits behind the card */
+  body:has(.inst:not([data-wait])) .gcc:not([data-open]){visibility:hidden}
+  body:has(.inst:not([data-wait])) .totop{translate:0 -72px}   /* back to top moves up above it */
 }
+@media (max-width:349.98px){.inst{grid-template-columns:minmax(0,1fr) auto;padding-left:14px}.inst img{display:none}}
 @media (prefers-reduced-motion:reduce){.inst{animation:none}}

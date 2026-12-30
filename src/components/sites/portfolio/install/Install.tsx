@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./install.css";
 
 // The site as an app (manifest.ts), and the card that offers it on the home page and in every room. A browser opens its
@@ -11,6 +11,8 @@ import "./install.css";
 
 const QUIET_DAYS = 7;   // after "Not now", how long before the card asks this visitor again
 const LATER = "install-later", DONE = "install-done";
+// buttons the card must never sit on: it hides while one of them is underneath
+const KEEP_CLEAR = ".ctas .pill, .fig__card, a.live, .backd, .sf a, .sf button";
 
 type InstallEvent = Event & { prompt(): Promise<{ outcome: "accepted" | "dismissed" }> };
 declare global {
@@ -43,6 +45,8 @@ function wayToInstall(): Way | null {
 
 export function Install({ room = false }: { room?: boolean }) {
   const [way, setWay] = useState<Way | null>(null);
+  const [clear, setClear] = useState(false);   // nothing important is under the card
+  const card = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (window.parent !== window) return;   // a room shown behind its door
@@ -73,6 +77,41 @@ export function Install({ room = false }: { room?: boolean }) {
     };
   }, [room]);
 
+  useEffect(() => {
+    const el = card.current;
+    if (!way || !el) return;
+    let frame = 0, timer = 0;
+    const blocked = () => {
+      const c = el.getBoundingClientRect();
+      return [...document.querySelectorAll(KEEP_CLEAR)].some((button) => {
+        const b = button.getBoundingClientRect();
+        const left = Math.max(b.left, c.left - 6), right = Math.min(b.right, c.right + 6), top = Math.max(b.top, c.top - 6), bottom = Math.min(b.bottom, c.bottom + 6);
+        if (!b.width || left >= right || top >= bottom) return false;
+        // in the rooms the next project slides over the last one: a button hidden behind it doesn't count
+        const seen = document.elementsFromPoint((left + right) / 2, (top + bottom) / 2).find((e) => !el.contains(e));
+        return !seen || button.contains(seen);
+      });
+    };
+    const look = () => {
+      frame = 0;
+      clearTimeout(timer);
+      if (!blocked()) timer = window.setTimeout(() => setClear(!blocked()), 350);   // once the scrolling rests
+      else if (!el.contains(document.activeElement)) setClear(false);
+    };
+    const soon = () => { frame ||= requestAnimationFrame(look); };
+    soon();
+    addEventListener("scroll", soon, { passive: true, capture: true });
+    addEventListener("resize", soon);
+    el.addEventListener("animationend", soon);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      removeEventListener("scroll", soon, { capture: true });
+      removeEventListener("resize", soon);
+      el.removeEventListener("animationend", soon);
+    };
+  }, [way]);
+
   const later = () => {
     write(LATER, String(Date.now()));
     setWay(null);
@@ -97,7 +136,7 @@ export function Install({ room = false }: { room?: boolean }) {
     <>
       <script dangerouslySetInnerHTML={{ __html: catchEvent }} />
       {way && (
-        <section className="inst" aria-labelledby="instTitle">
+        <section ref={card} className={`inst${room ? " inst--room" : ""}`} data-wait={clear ? undefined : ""} aria-labelledby="instTitle">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/app/icon-192.png" alt="" width={56} height={56} />
           <div role="status">

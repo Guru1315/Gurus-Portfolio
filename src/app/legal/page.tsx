@@ -56,8 +56,10 @@ export default function LegalPage() {
 
       <h3>What this site stores on your device</h3>
       <p>
-        Two choices, in your browser&apos;s local storage: light or dark mode (key <code>site-mode</code>) and whether sound effects are on (key{" "}
-        <code>site-sound</code>). While the tab is open it also keeps your chat with the chatbot (key <code>gc-chat</code>) and whether you have
+        Your choices, in your browser&apos;s local storage: light or dark mode (key <code>site-mode</code>), whether sound effects are on (key{" "}
+        <code>site-sound</code>) and your answer to the &ldquo;Install my portfolio&rdquo; card (keys <code>install-later</code> and{" "}
+        <code>install-done</code>), so it doesn&apos;t keep asking. Your browser also keeps one small page from this site, to show when you&apos;re
+        offline. While the tab is open it also keeps your chat with the chatbot (key <code>gc-chat</code>) and whether you have
         seen the intro (key <code>intro-seen</code>); both disappear when you close the tab. None of these are cookies.
         You can clear them any time from your browser settings.
       </p>
