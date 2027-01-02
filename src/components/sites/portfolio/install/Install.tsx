@@ -12,7 +12,7 @@ import "./install.css";
 const QUIET_DAYS = 7;   // after "Not now", how long before the card asks this visitor again
 const LATER = "install-later", DONE = "install-done";
 // buttons the card must never sit on: it hides while one of them is underneath
-const KEEP_CLEAR = ".ctas .pill, .fig__card, a.live, .backd, .sf a, .sf button";
+const KEEP_CLEAR = ".ctas .pill, .fig__card, a.live, .backd, .sf a, .sf button, .cert__verify";
 
 type InstallEvent = Event & { prompt(): Promise<{ outcome: "accepted" | "dismissed" }> };
 declare global {

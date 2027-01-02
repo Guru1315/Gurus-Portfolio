@@ -128,6 +128,8 @@ html[data-mode="dark"] .stage::after{background:radial-gradient(closest-side,rgb
 .rn.stuck .rn__in{padding-block:.8rem}
 @media (min-width:1024px){.rn__in{padding-inline:88px}}
 .rn nav ul{display:none;list-style:none;margin:0;padding:0;gap:1.4rem;white-space:nowrap}
+/* nine links fit from 1200px: they close up a little until there is room */
+@media (min-width:1200px) and (max-width:1399.98px){.rn nav ul{gap:clamp(12px,1.2vw,1.4rem)}.rn nav button{font-size:clamp(14.2px,1.16vw,16px)!important}}
 .rn nav button{padding:0;border:0;background:none;color:var(--fg);font:inherit;font-size:1rem;font-weight:500;opacity:.8;cursor:pointer;transition:opacity .2s}
 .rn nav button:hover,.rn nav button[aria-current]{opacity:1}
 .rn nav button[aria-current]{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
@@ -162,6 +164,8 @@ html[data-mode="dark"] .stage::after{background:radial-gradient(closest-side,rgb
 .rn__plist button::before{content:counter(rnc,decimal-leading-zero);counter-increment:rnc;
   font:600 .8125rem/1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.1em;color:rgba(var(--fg-rgb),.38);transition:color .25s}
 .rn__plist{counter-reset:rnc}
+@media (max-width:767.98px){.rn__plist{padding-block:min(2rem,2svh)}.rn__plist button{font-size:min(1.9rem,3.9svh);line-height:1.15;padding-block:min(.45rem,.7svh)}}   /* all nine fit, however short the phone */
+html.rn-lock .gcc{visibility:hidden}   /* the robot waits while the menu or a certificate is open */
 .rn__plist button[aria-current]{color:var(--fg)}
 .rn__plist button[aria-current]::before{color:#A4552C}
 @media (hover:hover){.rn__plist button:hover{color:#A4552C}.rn__plist button:hover::before{color:#A4552C}}
@@ -435,7 +439,7 @@ html[data-mode="dark"] .stage.ph::after{background:radial-gradient(closest-side,
 .lb__x{border:1px solid rgba(255,255,255,.2)}.lb__nav{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
 
 /* the room menu's longest label ("AI Project Development") needs the room the clock takes: show the clock only on wide screens */
-@media (max-width:1679.98px){.rn__clock{display:none!important}}
+.rn__clock{display:none!important}   /* nine links need the whole bar; the time is in the footer */
 /* sound on/off */
 .rn__snd{display:inline-flex;flex:none;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;padding:0;border-radius:999px;border:1px solid rgba(var(--fg-rgb),.12);background:none;color:rgba(var(--fg-rgb),.6);cursor:pointer;transition:color .2s,border-color .2s}
 .rn__snd:hover,.rn__snd[aria-pressed="true"]{color:rgb(var(--fg-rgb));border-color:rgba(var(--fg-rgb),.24)}

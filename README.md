@@ -57,6 +57,15 @@ A small robot sits in the corner of the home page and every room. It blinks, wat
 - **Instant answers.** Common questions are answered in the browser from my site and résumé, with buttons that open the right door, the résumé or the Hire me form.
 - **Qwen for the rest.** Anything else goes to Qwen, an AI model running on my own laptop, which may use only facts from this site. When the laptop is off, the chat still answers the common questions.
 
+### 📜 Certificates on a line
+Every certificate has a place at [`/certifications`](https://www.gurucharan.me/certifications), pegged to a rope and swaying a little.
+
+<img src="docs/readme/certificates.jpg" width="100%" alt="The Achievements and Certifications page: two ropes with brass rings, and eight certificates hanging from them on wooden pegs, each with its name, issuer and date"/>
+
+- **Up close.** Tap one to open it large, then step through the rest with the arrow keys or a swipe.
+- **Checkable.** Certificates with a public record have a Verify link to the issuer's own page.
+- **Easy to add to.** Save two pictures and add one line in `certs/list.ts`. The ropes, the viewer and the chatbot follow by themselves.
+
 ### 📲 Install it as an app
 The site installs on a phone or computer and opens in its own window, with its own icon.
 
@@ -145,6 +154,7 @@ src/
     sfx.ts                    the sound effects and the speaker button
     chat/                     the robot button, the chat, and what it knows about me (knowledge.ts)
     install/                  the card that offers the app
+    certs/                    the certificates page: what hangs there (list.ts) and how
     Room.tsx, room.css        the room pages
     portfolio.css             the home page's styles
 public/

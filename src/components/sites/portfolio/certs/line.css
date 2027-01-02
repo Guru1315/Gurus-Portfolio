@@ -1,0 +1,91 @@
+/* /certifications: certificates pegged to a rope, in the same wall, brass and wood as the rest of the site. */
+.intro.intro--certs h1{white-space:normal;max-width:9em;font-size:clamp(34px,7.2vw,92px);line-height:1}
+.certs{position:relative;max-width:112rem;margin:0 auto;padding:10px max(26px,4vw) clamp(70px,9vw,130px);--wood:#c8955b;--rope:#c99a5f;--rope-lo:#7b522c;--rope-hi:#efd09d}
+/* lamplight on the wall behind the line */
+.certs::before{content:"";position:absolute;inset:-120px 0 auto;height:620px;z-index:-1;pointer-events:none;background:radial-gradient(46% 62% at 50% 38%,rgba(255,251,244,.95),transparent)}
+html[data-mode="dark"] .certs::before{background:radial-gradient(46% 62% at 50% 38%,rgba(226,164,108,.13),transparent)}
+.certs__line{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));row-gap:clamp(44px,5vw,76px);list-style:none;margin:0;padding:0;--cols:1}
+.cert{position:relative;container-type:inline-size;min-width:0;--y:var(--y-p)}
+
+.rope{position:absolute;left:0;top:0;width:100%;height:64px;overflow:visible;z-index:1;pointer-events:none;filter:drop-shadow(0 7px 5px rgba(26,24,24,.2))}
+.rope path{fill:none;vector-effect:non-scaling-stroke}
+.rope__edge{stroke:var(--rope-lo);stroke-width:8px}
+.rope__body{stroke:var(--rope);stroke-width:5.6px}
+.rope__twist{stroke:var(--rope-hi);stroke-width:4px;stroke-dasharray:3.5 6.5;opacity:.85}
+.rope .on-d,.rope .on-t{display:none}
+/* a brass ring screwed to the wall at each end of a rope */
+.hook{display:none;position:absolute;top:-6px;width:26px;height:26px;border-radius:50%;z-index:2;background:radial-gradient(circle at 50% 50%,#3d2a14 0 21%,transparent 23%),radial-gradient(circle at 36% 30%,#fff3cf 0,#e1c07a 22%,#b08a43 52%,#6d4f20 100%);box-shadow:0 5px 9px rgba(0,0,0,.3),inset 0 0 0 1px rgba(80,55,20,.35)}
+.hook--l{left:-13px}.hook--r{right:-13px}
+.cert .hook{display:block}
+
+.cert__hang{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-start;padding-top:calc(var(--y) - 15px);transform-origin:50% var(--y);
+  animation:cert-in .9s cubic-bezier(.16,1,.3,1) calc(.15s + var(--i) * 70ms) backwards,cert-sway calc(4.2s + var(--i) * .37s) ease-in-out calc(var(--i) * -1.3s) infinite alternate}
+@keyframes cert-in{from{opacity:0;transform:translateY(-34px)}}
+@keyframes cert-sway{from{rotate:-1.15deg}to{rotate:1.15deg}}
+.cert__swing{position:relative;display:flex;justify-content:center;width:100%;transform-origin:50% 14px}
+.cert__peg{position:absolute;left:50%;top:0;z-index:2;width:15px;height:42px;margin-left:-7.5px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#b98d5c,#dcb886 45%,#a5794a);box-shadow:0 3px 5px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.08)}
+.cert__peg::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(70,42,14,.35)}
+.cert__peg::after{content:"";position:absolute;left:-1px;right:-1px;top:16px;height:4px;border-radius:2px;background:linear-gradient(180deg,#d8d4ce,#85807a);box-shadow:0 1px 1px rgba(0,0,0,.3)}
+.cert--free .cert__peg{position:relative;left:auto;margin:0}
+/* paper: wide certificates fill their place, tall ones keep the same height */
+.cert__paper{display:block;width:min(92cqi,calc(70cqi * var(--ar)));margin-top:27px;padding:clamp(4px,1.6cqi,7px);border:0;border-radius:2px;background:#fdfcfa;cursor:zoom-in;
+  box-shadow:0 1px 1px rgba(0,0,0,.12),0 22px 34px -18px rgba(26,24,24,.5),0 44px 70px -40px rgba(26,24,24,.4);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease}
+.cert__paper img{display:block;width:100%;height:auto}
+html[data-mode="dark"] .cert__paper{filter:brightness(.93);box-shadow:0 1px 1px rgba(0,0,0,.4),0 26px 40px -18px rgba(0,0,0,.85)}
+@media (hover:hover){.cert__paper:hover{transform:scale(1.035);box-shadow:0 1px 1px rgba(0,0,0,.12),0 34px 50px -20px rgba(26,24,24,.55),0 60px 90px -44px rgba(26,24,24,.45)}}
+.cert__paper:focus-visible{outline:3px solid #a4552c;outline-offset:4px}
+
+.cert__about{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-top:20px;padding:0 6cqi;text-align:center}
+.cert__about h2{max-width:19em;font-size:17px;font-weight:620;line-height:1.28;letter-spacing:-.012em;text-wrap:balance}
+.cert__about p{margin-top:5px;font-size:14px;line-height:1.4;color:rgba(var(--fg-rgb),.7)}
+.cert__about .cert__when{margin-top:1px}
+.cert__verify{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:#8a4320;transition:background .2s ease}
+.cert__verify svg{width:14px;height:14px}
+html[data-mode="dark"] .cert__verify{color:#e8a47f}
+@media (hover:hover){.cert__verify:hover{background:rgba(164,85,44,.12)}}
+.cert--free{display:none}
+
+@media (min-width:620px){
+  .certs__line{--cols:2}.cert{--y:var(--y-t)}
+  .rope .on-p{display:none}.rope .on-t{display:inline}
+  .cert .hook{display:none}.cert:nth-child(2n+1) .hook--l,.cert:nth-child(2n) .hook--r{display:block}
+  .cert--free.free-t{display:block}
+  .cert__paper{width:min(86cqi,calc(66cqi * var(--ar)))}
+  .cert__hang{min-height:calc(67cqi + 46px)}   /* the names under one rope share a line, whatever the certificate's shape */
+}
+@media (min-width:1080px){
+  .certs__line[data-cols="4"]{--cols:4}.certs__line[data-cols="3"]{--cols:3}.cert{--y:var(--y-d)}
+  .rope .on-t{display:none}.rope .on-d{display:inline}
+  .certs__line .cert .hook{display:none}
+  .certs__line[data-cols="4"] .cert:nth-child(4n+1) .hook--l,.certs__line[data-cols="4"] .cert:nth-child(4n) .hook--r,
+  .certs__line[data-cols="3"] .cert:nth-child(3n+1) .hook--l,.certs__line[data-cols="3"] .cert:nth-child(3n) .hook--r{display:block}
+  .cert--free.free-t{display:none}.cert--free.free-d{display:block}
+  .cert__paper{width:min(88cqi,calc(68cqi * var(--ar)))}
+  .cert__hang{min-height:calc(69cqi + 60px)}
+}
+
+/* the viewer: the design room's, with a way to check the certificate */
+.certv{animation:certv-in .3s ease}
+@keyframes certv-in{from{opacity:0}}
+.certv .lb__stage img{width:auto;height:auto;animation:certv-pic .45s cubic-bezier(.16,1,.3,1)}
+@keyframes certv-pic{from{opacity:0;transform:scale(.97)}}
+.certv .lb__t{min-width:0;padding-right:16px;line-height:1.4}
+.certv__acts{display:flex;flex:none;align-items:center;gap:10px}
+.certv .cert__verify{margin:0;color:#f4c9ae;border:1px solid rgba(255,255,255,.2)}
+.certv :focus-visible{outline:2px solid #f4c9ae;outline-offset:3px}
+@media (max-width:619.98px){.certv .lb__t span{display:block;margin:2px 0 0}}
+
+/* a soft hand-over to and from the home page, which asks for the same */
+@view-transition{navigation:auto}
+
+/* the lamp cord */
+.pcord{position:absolute;right:16px;top:var(--nav-h,76px);z-index:30;width:44px;height:112px;padding:0;border:0;background:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.pcord i{position:absolute;left:50%;top:-40px;bottom:34px;width:3px;margin-left:-1.5px;background:repeating-linear-gradient(160deg,#cfc2ad 0 3px,#8f7f67 3px 5px);box-shadow:3px 2px 3px rgba(0,0,0,.14)}
+.pcord b{position:absolute;left:50%;bottom:4px;width:19px;height:32px;margin-left:-9.5px;border-radius:46% 46% 50% 50%/34% 34% 62% 62%;background:radial-gradient(circle at 34% 28%,#d9a878 0,#8f5c34 34%,#553117 78%,#3b210f 100%);box-shadow:4px 7px 9px rgba(0,0,0,.25)}
+.pcord b::before{content:"";position:absolute;left:50%;top:-5px;width:9px;height:8px;margin-left:-4.5px;border-radius:2px;background:linear-gradient(90deg,#8f6f33,#ecd395 45%,#8f6f33)}
+.pcord:active{cursor:grabbing}
+.pcord:focus-visible{outline:2px solid #a4552c;outline-offset:2px;border-radius:12px}
+@media (max-width:1199.98px){.intro.intro--certs{padding-right:52px}.pcord{z-index:3}}
+@media (min-width:1200px){.pcord{z-index:45;top:0;right:max(20px,calc((100vw - 88rem) / 2 + 22px));height:176px}}
+
+@media (prefers-reduced-motion:reduce){.cert__hang,.certv,.certv .lb__stage img{animation:none}.cert__paper{transition:none}}

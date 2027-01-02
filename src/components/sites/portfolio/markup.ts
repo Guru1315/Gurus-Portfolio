@@ -46,6 +46,7 @@ export function portfolioMarkup(c: SiteContent): string {
         <li><button data-door="3"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">UI/UX Design</span></button></li>
         <li><button data-door="4"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">Graphic Design</span></button></li>
         <li><button data-go="about"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">My story</span></button></li>
+        <li><a href="/certifications"><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="a">Certificates</span></a></li>
         <li><button data-contact><span data-h="y 0 -2|o .8 1" data-hs="320 22" data-ht="button">Contact</span></button></li>
       </ul>
     </nav>
@@ -287,7 +288,7 @@ ${c.timeline.map(chapter).join("\n")}
     </div>
     <div class="sf__cols">
       <div><h3>Work</h3><ul class="work"><li><a href="/web-developer" data-door="0">Web Development</a></li><li><a href="/app-developer" data-door="1">AI Project Development</a></li><li><a href="/ml-developer" data-door="2">ML Development</a></li><li><a href="/ui-ux-designer" data-door="3">UI/UX Design</a></li><li><a href="/graphic-designer" data-door="4">Graphic Design</a></li></ul></div>
-      <div><h3>Navigate</h3><ul><li><a href="/" data-go="home">Home</a></li><li><a href="/#about" data-go="about">My story</a></li><li><button data-contact>Contact</button></li></ul></div>
+      <div><h3>Navigate</h3><ul><li><a href="/" data-go="home">Home</a></li><li><a href="/#about" data-go="about">My story</a></li><li><a href="/certifications">Certificates</a></li><li><button data-contact>Contact</button></li></ul></div>
       <div><h3>Status</h3><ul><li class="st">Open to internships</li><li class="st">Remote-first, worldwide</li><li class="st">Local time <span data-ftime>—</span></li></ul></div>
     </div>
     <div class="sf__bot"><span>© <span data-fyear>2026</span> ${esc(c.name)}. Built by ${esc(c.firstName)}.</span><span class="sf__legal"><a href="/legal" target="_top">Privacy &amp; credits</a></span><button data-go="home">Back to top ↑</button></div>

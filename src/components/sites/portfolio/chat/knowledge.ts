@@ -8,6 +8,7 @@
 
 import { site } from "../content";
 import { ROOMS } from "../rooms";
+import { CERTS } from "../certs/list";
 import { content, near, words } from "./words";
 
 export type Action = { label: string; door?: number; href?: string; go?: "about"; contact?: true };
@@ -206,6 +207,14 @@ const WRITTEN: Topic[] = [
     keys: "graphic graphics poster posters logo logos brand branding carousel campaign design designer",
     say: "Guru's graphic design covers brand campaigns, Instagram posts and carousels, event posters and logos, for brands such as Aranya Living, Kaelum Springs, Saanvi Atelier and Cortexa AI.",
     actions: [DOORS[4]],
+  },
+  {
+    id: "certificates",
+    keys: "certificate certificates certification certifications certified credential credentials badge badges course courses coursera academy openlearn skillcourse rinex achievement achievements verify proof",
+    asks: /\bcertif(y|ied|icates?|ications?)\b/i,
+    say: `Guru has ${CERTS.length} certificates:\n${CERTS.map((c) => `• ${c.title}, ${c.by} (${c.date})`).join("\n")}`,
+    fact: `Guru's certificates: ${list(CERTS.map((c) => `${c.title} from ${c.by}`))}.`,
+    actions: [{ label: "See his certificates", href: "/certifications" }],
   },
   {
     id: "this-site",

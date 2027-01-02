@@ -4,10 +4,11 @@
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-location-assign-relative-destination */
 
 import { useEffect } from "react";
+import { Certs } from "./certs/Certs";
 import { Chat } from "./chat/Chat";
 import { site } from "./content";
 import { Install } from "./install/Install";
-import { ROOMS, type RoomInfo, type World } from "./rooms";
+import { CERTIFICATIONS, ROOMS, type RoomInfo, type World } from "./rooms";
 import { bindSoundButtons, tapSounds } from "./sfx";
 import "./room.css";
 
@@ -42,6 +43,8 @@ const bootScript = `if(/[?&]embed\\b/.test(location.search)&&window.parent!==win
 export function Room({ room }: { room: RoomInfo }) {
   const doorIndex = ROOMS.findIndex((r) => r.slug === room.slug);
   const phone = room.device === "phone";
+  const certs = room.slug === CERTIFICATIONS.slug;
+  const here = certs ? "certs" : `door:${doorIndex}`;
 
   useEffect(() => initRoom(room.worlds), [room.worlds]);
 
@@ -49,6 +52,7 @@ export function Room({ room }: { room: RoomInfo }) {
     ["home", "Home"],
     ...ROOMS.map((r, i): [string, string] => [`door:${i}`, r.title]),
     ["about", "My story"],
+    ["certs", "Certificates"],
     ["contact", "Contact"],
   ];
 
@@ -58,17 +62,17 @@ export function Room({ room }: { room: RoomInfo }) {
       <div className="glow" aria-hidden="true" />
       <header className="rn" id="rn">
         <div className="rn__in">
-          <a className="backd" href="/#works" data-back aria-label="Back to the doors">
+          <a className="backd" href={certs ? "/" : "/#works"} data-back aria-label={certs ? "Back to home" : "Back to the doors"}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M19 12H5M11 6l-6 6 6 6" />
             </svg>
-            <span>Back to the doors</span>
+            <span>{certs ? "Back to home" : "Back to the doors"}</span>
           </a>
           <nav aria-label="Primary">
             <ul>
               {nav.map(([to, label]) => (
                 <li key={to}>
-                  <button data-nav={to} aria-current={to === `door:${doorIndex}` ? "page" : undefined}>
+                  <button data-nav={to} aria-current={to === here ? "page" : undefined}>
                     {label}
                   </button>
                 </li>
@@ -106,7 +110,7 @@ export function Room({ room }: { room: RoomInfo }) {
           </div>
           <div className="rn__plist">
             {nav.map(([to, label], i) => (
-              <button key={to} data-nav={to} style={{ "--i": i } as React.CSSProperties} aria-current={to === `door:${doorIndex}` ? "page" : undefined}>
+              <button key={to} data-nav={to} style={{ "--i": i } as React.CSSProperties} aria-current={to === here ? "page" : undefined}>
                 {label}
               </button>
             ))}
@@ -117,7 +121,7 @@ export function Room({ room }: { room: RoomInfo }) {
 
       <main>
         <div className="wrap">
-        <section className="intro">
+        <section className={certs ? "intro intro--certs" : "intro"}>
           <h1>{room.title}</h1>
           <div>
             <p>{room.blurb}</p>
@@ -130,7 +134,7 @@ export function Room({ room }: { room: RoomInfo }) {
           )}
         </section>
 
-        {room.worlds ? null : room.projects.length ? (
+        {room.worlds || certs ? null : room.projects.length ? (
           <section className="stack" id="stack" aria-label="Projects">
             {room.projects.map((p, i) => (
               <article key={p.title} className={`card${i % 2 ? " flip" : ""}`} style={{ "--i": i } as React.CSSProperties} aria-labelledby={`p${i}`}>
@@ -222,6 +226,7 @@ export function Room({ room }: { room: RoomInfo }) {
         )}
         </div>
 
+        {certs && <Certs />}
         {room.worlds && (
           <section className="worlds" id="worlds" aria-label="Graphic design work">
             {room.worlds.map((w, wi) => (
@@ -351,6 +356,9 @@ export function Room({ room }: { room: RoomInfo }) {
                     <a href="/#about" data-nav="about">My story</a>
                   </li>
                   <li>
+                    <a href="/certifications" data-nav="certs">Certificates</a>
+                  </li>
+                  <li>
                     <button data-nav="contact">Contact</button>
                   </li>
                 </ul>
@@ -424,6 +432,7 @@ function initRoom(worldData?: World[]) {
   const post = (msg: object) => parent.postMessage(msg, ORIGIN);
   const go = (to: string) => {
     if (to === "top") return scrollTo({ top: 0, behavior: "smooth" });
+    if (to === "certs") return void (window.top!.location.href = `/${CERTIFICATIONS.slug}`);   // a page of its own, also from a room behind its door
     if (EMBED) return post({ wall: "go", to });
     if (to === "home") location.href = "/";
     else if (to === "about") location.href = "/#about";

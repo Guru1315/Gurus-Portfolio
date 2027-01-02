@@ -125,12 +125,13 @@ body.ready .line>span{transform:none;opacity:1}
 .hdr nav{flex:1;min-width:0}
 .nav{display:none}
 @media (min-width:1200px){.nav{display:flex;gap:1.4rem;font-size:1rem;white-space:nowrap}.menu-btn{display:none}}
+@media (min-width:1680px){.nav{gap:1.02rem}}   /* the clock joins the bar here, so the links close up */
 
 /* small screens: clock on the left, menu on the right, the pull cord hangs between them */
 @media (max-width:1199.98px){.hdr nav{display:none}.hdr__right{flex:1;justify-content:space-between}}
 
-.nav button{display:block}
-.nav button>span{display:inline-flex;align-items:center;gap:.25rem;opacity:.8}
+.nav button,.nav a{display:block}
+.nav :is(button,a)>span{display:inline-flex;align-items:center;gap:.25rem;opacity:.8}
 .caret{font-size:.75rem;opacity:.6}
 .hdr__right{display:flex;align-items:center;gap:.75rem}
 .chip{border:1px solid var(--chip-line);background:var(--chip-bg);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:var(--radius-control)}
@@ -812,7 +813,8 @@ html:not([data-mode="dark"]) .spill{mix-blend-mode:normal;background:linear-grad
 .navm__item span{color:rgba(255,255,255,.7);transition:color .3s}
 .navm__item:hover small{color:var(--accent-from)}
 .navm__item:hover span{color:#fff}
-@media (min-width:640px){.navm__item{font-size:3.75rem}}
+@media (min-width:640px){.navm__item{font-size:min(3.75rem,6.4svh);padding-block:min(.5rem,.6svh)}}
+@media (max-width:639.98px){.navm__item{font-size:min(2.25rem,3.9svh);line-height:1.15;padding-block:min(.5rem,.75svh)}}   /* all nine fit, however short the phone */
 .navm__bot{display:flex;flex-direction:column;gap:.75rem;border-top:1px solid rgba(255,255,255,.1);padding-block:1.5rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.45)}
 @media (min-width:640px){.navm__bot{flex-direction:row;justify-content:space-between;align-items:center}}
 .navm__bot button{text-align:left;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.7)}

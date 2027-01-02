@@ -254,5 +254,5 @@ function Go({ a, done }: { a: Action; done: () => void }) {
   if (a.contact) return <button type="button" data-contact="" data-nav="contact" onClick={done}>{a.label}</button>;
   if (a.go) return <a href={`/#${a.go}`} data-go={a.go} data-nav={a.go} onClick={done}>{a.label}</a>;
   if (a.door !== undefined) return <a href={a.href} data-door={a.door} data-nav={`door:${a.door}`} onClick={done}>{a.label}</a>;
-  return <a href={a.href} target={a.href?.startsWith("mailto:") ? undefined : "_blank"} rel="noopener">{a.label}</a>;
+  return <a href={a.href} target={a.href?.startsWith("mailto:") ? undefined : a.href?.startsWith("/") ? "_top" : "_blank"} rel="noopener">{a.label}</a>;
 }

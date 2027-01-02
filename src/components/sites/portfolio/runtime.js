@@ -128,7 +128,7 @@ function closeLayer(el, after){
   setTimeout(() => { el.hidden = true; el.classList.remove('closing'); startScroll(); after?.(); }, 460);
 }
 // nav menu
-const NAV = [['Home','home'],['Web Development',0],['AI Project Development',1],['ML Development',2],['UI/UX Design',3],['Graphic Design',4],['My story','about'],['Contact',null]];
+const NAV = [['Home','home'],['Web Development',0],['AI Project Development',1],['ML Development',2],['UI/UX Design',3],['Graphic Design',4],['My story','about'],['Certificates','/certifications'],['Contact',null]];
 const navm = $('#navm');
 $('#navList').innerHTML = NAV.map(([l, id], i) =>
   `<li><button class="navm__item" style="--d:${i * 45 + 80}ms" data-i="${i}"><small>0${i + 1}</small><span>${l}</span></button></li>`).join('');
@@ -139,6 +139,7 @@ $('#navClose').addEventListener('click', closeNav);
 $('#navList').addEventListener('click', e => {
   const b = e.target.closest('.navm__item'); if (!b) return;
   const id = NAV[+b.dataset.i][1];
+  if (typeof id === 'string' && id[0] === '/') { location.href = id; return; }
   closeNav(() => typeof id === 'number' ? window.openDoor?.(id) : id ? scrollToId(id) : openModal());
 });
 $('#navStart').addEventListener('click', () => closeNav(() => openModal()));

@@ -413,3 +413,15 @@ export const ROOMS: RoomInfo[] = [
     worlds: WORLDS,
   },
 ];
+
+// Not behind a door: the certificates have a page of their own, reached from the menus. What hangs there is in certs/list.ts.
+export const CERTIFICATIONS: RoomInfo = {
+  slug: "certifications",
+  title: "Achievements & Certifications",
+  seoTitle: "Certifications",
+  colour: "#8a6a3a",
+  device: "line",
+  blurb:
+    "Internships and courses I've finished. Tap a certificate to see it up close, or press Verify to check it with the people who issued it.",
+  projects: [],
+};
