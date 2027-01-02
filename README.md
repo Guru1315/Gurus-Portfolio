@@ -17,7 +17,7 @@ Web development, AI projects, machine learning, UI/UX and graphic design, each b
 
 <br/><br/>
 
-<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: 'Hi, I'm Guru. I am a…' with a flip calendar of roles, Hire me, See my work and Download CV buttons, my photo beside them, and a small smiling robot in the corner labelled Ask about me"/></a>
+<a href="https://www.gurucharan.me"><img src="docs/readme/home.jpg" width="100%" alt="The home page: 'Hi, I'm Guru. I do…' with a flip calendar of skills, Hire me, See my work and Download CV buttons, my photo beside them, and a small smiling robot in the corner labelled Ask about me"/></a>
 
 </div>
 
@@ -25,7 +25,7 @@ Web development, AI projects, machine learning, UI/UX and graphic design, each b
 
 ### 🏠 Home
 - **Me, front and centre.** My photo stands beside the greeting, cut out of its background, in light and dark mode. To change it, set `portrait` in `content.ts`; with `portrait` set to `null`, large GC initials (`monogram`) take its place and fill with colour under the cursor.
-- **A flip calendar of roles.** "I am a…" flips through Web Developer, AI Developer, ML Developer, UI/UX Designer and Graphic Designer, like a desk calendar.
+- **A flip calendar of skills.** "I do…" flips through Web Development, AI Development, ML Development, UI/UX Design and Graphic Design, like a desk calendar.
 - **A lamp you can pull.** Tug the hanging cord to switch between light and dark mode.
 - **A page loader made of doors.** The doors' colours stack up while the page loads, then slide apart to open it.
 
@@ -34,8 +34,8 @@ Five doors, one per skill. Hover and a door cracks open; click and it swings ope
 
 | Door | What's in the room |
 |:--|:--|
-| **Web Development** | Immersive launch sites: Lay's Crunch Lab, Écorce Parfums, Movade, Matchday Arena, Navis Luxury Cruises, Cherry Kiss |
-| **AI Project Development** | RAG apps and AI agents: DocuMind AI, MindLab AI, Voice Support Agent, Develop Team, AI Fraud Investigation, AI Health & Fitness Planner and more |
+| **Web Development** | Immersive launch sites: Lay's Crunch Lab, Écorce Parfums, Movade and Matchday Arena |
+| **AI Project Development** | RAG apps and AI agents: DocuMind AI, MindLab AI, Voice Support Agent, Develop Team, AI Fraud Investigation and Campus Foodie Bot |
 | **ML Development** | 11 algorithms, each on a real dataset, with its headline score on the card (0.97 ROC-AUC, 97.8% accuracy, R² 0.87…) |
 | **UI/UX Design** | Product pages, 3D showcases and visual stories |
 | **Graphic Design** | Brand identities, social carousels you can flip through, posters and logos |
@@ -98,7 +98,7 @@ Off until you turn them on with the speaker button in the header, on the home pa
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/doors.jpg" alt="Five arched doors labelled Web Developer, AI Developer, ML Developer, UI/UX Designer and Graphic Designer under the heading Magic happens behind the doors"/></td>
+<td width="50%"><img src="docs/readme/doors.jpg" alt="Five arched doors labelled Web Development, AI Development, ML Development, UI/UX Design and Graphic Design under the heading Magic happens behind the doors"/></td>
 <td width="50%"><img src="docs/readme/web.jpg" alt="The Web Development room showing Lay's Crunch Lab on a monitor"/></td>
 </tr>
 <tr>

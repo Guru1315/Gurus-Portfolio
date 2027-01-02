@@ -92,10 +92,10 @@ ${c.portrait.reveal ? `        <canvas id="figCanvas" aria-hidden="true"></canva
           <li><a class="chip social__a" href="https://www.linkedin.com/in/guru-charan-m-436b26435" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li>
         </ul>
         <h1 class="h1">
-          <span class="sr-only">Hi, I'm ${esc(c.firstName)}. I am a graphic designer, UI/UX designer and developer.</span>
+          <span class="sr-only">Hi, I'm ${esc(c.firstName)}. I do web, AI and ML development, UI/UX design and graphic design.</span>
           <span aria-hidden="true">
             <span class="line"><span style="--d:250ms">Hi, I'm ${esc(c.firstName)}.</span></span>
-            <span class="line"><span class="soft" style="--d:370ms">I am a</span></span>
+            <span class="line"><span class="soft" style="--d:370ms">I do</span></span>
             <span class="cal-line">
               <span class="cal rv" id="cal" style="--d:520ms">
                 <span class="cal__body">
@@ -133,7 +133,7 @@ ${c.portrait.reveal ? `        <canvas id="figCanvas" aria-hidden="true"></canva
     </div>
 
     <div class="shell hero__bar rv">
-      <span>Available for work</span>
+      <span>Open to internships</span>
       <span class="mid">Remote-first, worldwide</span>
       <span class="scroll">Scroll to explore <i aria-hidden="true">↓</i></span>
     </div>
@@ -151,14 +151,14 @@ ${c.portrait.reveal ? `        <canvas id="figCanvas" aria-hidden="true"></canva
       <p class="doors__dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></p>
       <ul class="doors__row">
         <li class="unit" style="--i:0;--door:#22304a;--door-dk:#1c2840">
-          <button class="doorway" aria-label="Open the Web Developer door">
+          <button class="doorway" aria-label="Open the Web Development door">
             <span class="casing"></span>
             <span class="opening">
               <span class="room"></span>
               <span class="spill"></span>
               <span class="door">
                 <span class="door__flute"></span>
-                <span class="plate">Web Developer</span>
+                <span class="plate">Web Development</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -169,14 +169,14 @@ ${c.portrait.reveal ? `        <canvas id="figCanvas" aria-hidden="true"></canva
           </button>
         </li>
         <li class="unit" style="--i:1;--door:#4a3540;--door-dk:#3f2d37">
-          <button class="doorway" aria-label="Open the AI Developer door">
+          <button class="doorway" aria-label="Open the AI Development door">
             <span class="casing"></span>
             <span class="opening">
               <span class="room"></span>
               <span class="spill"></span>
               <span class="door">
                 <span class="door__flute"></span>
-                <span class="plate">AI Developer</span>
+                <span class="plate">AI Development</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -187,14 +187,14 @@ ${c.portrait.reveal ? `        <canvas id="figCanvas" aria-hidden="true"></canva
           </button>
         </li>
         <li class="unit" style="--i:2;--door:#1f4f52;--door-dk:#1a4245">
-          <button class="doorway" aria-label="Open the ML Developer door">
+          <button class="doorway" aria-label="Open the ML Development door">
             <span class="casing"></span>
             <span class="opening">
               <span class="room"></span>
               <span class="spill"></span>
               <span class="door">
                 <span class="door__flute"></span>
-                <span class="plate">ML Developer</span>
+                <span class="plate">ML Development</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -205,14 +205,14 @@ ${c.portrait.reveal ? `        <canvas id="figCanvas" aria-hidden="true"></canva
           </button>
         </li>
         <li class="unit" style="--i:3;--door:#7a8670;--door-dk:#66705d">
-          <button class="doorway" aria-label="Open the UI/UX Designer door">
+          <button class="doorway" aria-label="Open the UI/UX Design door">
             <span class="casing"></span>
             <span class="opening">
               <span class="room"></span>
               <span class="spill"></span>
               <span class="door">
                 <span class="door__flute"></span>
-                <span class="plate">UI/UX Designer</span>
+                <span class="plate">UI/UX Design</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -223,14 +223,14 @@ ${c.portrait.reveal ? `        <canvas id="figCanvas" aria-hidden="true"></canva
           </button>
         </li>
         <li class="unit" style="--i:4;--door:#a4552c;--door-dk:#8c4826">
-          <button class="doorway" aria-label="Open the Graphic Designer door">
+          <button class="doorway" aria-label="Open the Graphic Design door">
             <span class="casing"></span>
             <span class="opening">
               <span class="room"></span>
               <span class="spill"></span>
               <span class="door">
                 <span class="door__flute"></span>
-                <span class="plate">Graphic Designer</span>
+                <span class="plate">Graphic Design</span>
                 <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                 <span class="door__shade"></span>
                 <span class="leak"></span>
@@ -277,9 +277,9 @@ ${c.timeline.map(chapter).join("\n")}
 <div class="sfw">
 <footer class="sf" id="contact-footer" aria-labelledby="sfTitle">
   <div class="sf__in">
-    <p class="sf__eye"><i></i>Available for new work</p>
+    <p class="sf__eye"><i></i>Open to internships</p>
     <h2 class="sf__h" id="sfTitle">Need something built?<span>Let's make it happen.</span></h2>
-    <p class="sf__p">I'm available for work: websites, apps, interfaces and visual content. Tell me what you need and I'll get back to you within one business day.</p>
+    <p class="sf__p">I'm open to internships: websites, apps, interfaces and visual content. Tell me what you need and I'll get back to you within one business day.</p>
     <div class="sf__cta">
       <button class="sf__btn" data-contact>Hire me <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
       <button class="sf__ghost" data-go="works">See my work</button>
@@ -288,7 +288,7 @@ ${c.timeline.map(chapter).join("\n")}
     <div class="sf__cols">
       <div><h3>Work</h3><ul class="work"><li><a href="/web-developer" data-door="0">Web Development</a></li><li><a href="/app-developer" data-door="1">AI Project Development</a></li><li><a href="/ml-developer" data-door="2">ML Development</a></li><li><a href="/ui-ux-designer" data-door="3">UI/UX Design</a></li><li><a href="/graphic-designer" data-door="4">Graphic Design</a></li></ul></div>
       <div><h3>Navigate</h3><ul><li><a href="/" data-go="home">Home</a></li><li><a href="/#about" data-go="about">My story</a></li><li><button data-contact>Contact</button></li></ul></div>
-      <div><h3>Status</h3><ul><li class="st">Available for work</li><li class="st">Remote-first, worldwide</li><li class="st">Local time <span data-ftime>—</span></li></ul></div>
+      <div><h3>Status</h3><ul><li class="st">Open to internships</li><li class="st">Remote-first, worldwide</li><li class="st">Local time <span data-ftime>—</span></li></ul></div>
     </div>
     <div class="sf__bot"><span>© <span data-fyear>2026</span> ${esc(c.name)}. Built by ${esc(c.firstName)}.</span><span class="sf__legal"><a href="/legal" target="_top">Privacy &amp; credits</a></span><button data-go="home">Back to top ↑</button></div>
   </div>

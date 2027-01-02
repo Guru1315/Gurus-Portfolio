@@ -111,7 +111,7 @@ export function Room({ room }: { room: RoomInfo }) {
               </button>
             ))}
           </div>
-          <p className="rn__pfoot">{site.name} — available for new work</p>
+          <p className="rn__pfoot">{site.name} — open to internships</p>
         </div>
       </header>
 
@@ -310,13 +310,13 @@ export function Room({ room }: { room: RoomInfo }) {
           <div className="sf__in">
             <p className="sf__eye">
               <i />
-              Available for new work
+              Open to internships
             </p>
             <h2 className="sf__h" id="sfTitle">
               Need something built?<span>Let&apos;s make it happen.</span>
             </h2>
             <p className="sf__p">
-              I&apos;m available for work: websites, apps, interfaces and visual content. Tell me what you need and I&apos;ll get back to you within one business day.
+              I&apos;m open to internships: websites, apps, interfaces and visual content. Tell me what you need and I&apos;ll get back to you within one business day.
             </p>
             <div className="sf__cta">
               <button className="sf__btn" data-nav="contact">
@@ -358,7 +358,7 @@ export function Room({ room }: { room: RoomInfo }) {
               <div>
                 <h3>Status</h3>
                 <ul>
-                  <li className="st">Available for work</li>
+                  <li className="st">Open to internships</li>
                   <li className="st">Remote-first, worldwide</li>
                   <li className="st">
                     Local time <span data-ftime>—</span>

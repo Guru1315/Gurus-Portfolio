@@ -66,14 +66,14 @@ const WRITTEN: Topic[] = [
   {
     id: "hire",
     keys: "hire hiring freelance recruit work with project start build need client contract quote collaborate engage startup business shop team",
-    say: "Yes, Guru is available for work: websites, apps, interfaces and visual content, remote and worldwide. Press Hire me and answer four quick questions. He replies within one business day.",
-    fact: "Guru is available for work (websites, apps, interfaces, visual content), remote and worldwide. People reach him with the Hire me button and he replies within one business day.",
+    say: "Yes, Guru is open to internships, remote and worldwide: websites, apps, interfaces and visual content. Press Hire me and answer four quick questions. He replies within one business day.",
+    fact: "Guru is open to internships (websites, apps, interfaces, visual content), remote and worldwide. People reach him with the Hire me button and he replies within one business day.",
     actions: [HIRE],
   },
   {
     id: "available",
-    keys: "available availability open free now job internship opportunity fulltime parttime remote relocate opening position",
-    say: "Guru is available for new work now, remote-first and worldwide. He's also a full-time B.Tech student until 2028, so tell him the role and hours you have in mind through Hire me.",
+    keys: "available availability open free now job internship opportunity fulltime parttime remote relocate opening position looking seeking searching join",
+    say: "Guru is open to internships now, remote-first and worldwide. He's also a full-time B.Tech student until 2028, so tell him the role and hours you have in mind through Hire me.",
     actions: [HIRE],
   },
   {
@@ -185,7 +185,7 @@ const WRITTEN: Topic[] = [
     id: "ai",
     keys: "ai artificial intelligence app apps agent agents agentic llm genai generative rag vector database embedding retrieval",
     say: `Guru's AI projects: ${titles("app-developer")}. They cover document chat, voice, and teams of AI agents.`,
-    fact: "Guru has built RAG apps, chatbots and AI agents: DocuMind AI (RAG with Gemini and the pgvector vector database), Voice Support Agent (search in the Qdrant vector database, OpenAI Agents SDK), Develop Team (multi-agent, Flowise and n8n), MindLab AI, Campus Foodie Bot (Gemini), AI Health & Fitness Planner, AI Fraud Investigation.",
+    fact: "Guru has built RAG apps, chatbots and AI agents: DocuMind AI (RAG with Gemini and the pgvector vector database), Voice Support Agent (search in the Qdrant vector database, OpenAI Agents SDK), Develop Team (multi-agent, Flowise and n8n), MindLab AI, Campus Foodie Bot (Gemini), AI Fraud Investigation.",
     actions: [DOORS[1]],
   },
   {
@@ -218,8 +218,6 @@ const WRITTEN: Topic[] = [
 // one topic per project, and one per brand on the graphic design lines
 const ALIASES: Record<string, string> = {
   "Lay's Crunch Lab": "chips crisps snack",
-  "Cherry Kiss": "lipstick",
-  "Navis Luxury Cruises": "cruise ship voyage",
   Movade: "travel",
   "Écorce Parfums": "perfume parfum fragrance",
   "Matchday Arena": "stadium seat football match ticket",
@@ -228,7 +226,6 @@ const ALIASES: Record<string, string> = {
   "AI Fraud Investigation": "fraud surelock childcare",
   "DocuMind AI": "documind document documents",
   "Voice Support Agent": "voice speech spoken documentation",
-  "AI Health & Fitness Planner": "health fitness diet workout meal",
   "Insurance Cost Predictor": "insurance linear",
   "Titanic Survival": "titanic logistic",
   "Breast Cancer Diagnosis": "cancer tumour tumor knn nearest neighbours",
@@ -242,12 +239,10 @@ const ALIASES: Record<string, string> = {
   "Credit Card Default": "credit card default neural network",
   Thar: "car offroader roxx",
   Velox: "supercar motorbike bike",
-  Moana: "film movie",
   Avatar: "pandora film movie",
-  "Aerion GT": "sports car",
 };
 // words in a project's name that are too general to point at it on their own
-const LOOSE = new Set(["ai", "app", "bot", "agent", "team", "campus", "customer", "prediction", "map", "quality", "support", "cost", "default", "luxury", "lab", "develop", "survival", "gt", "&"]);
+const LOOSE = new Set(["ai", "app", "bot", "agent", "team", "campus", "customer", "prediction", "map", "quality", "support", "cost", "default", "lab", "develop", "survival", "&"]);
 const firstSentence = (s: string) => s.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? s;
 const slugOf = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-");
 const nameKeys = (s: string) => s.split(/\s+/).filter((w) => !LOOSE.has(w.toLowerCase())).join(" ");
@@ -354,4 +349,4 @@ export function factsFor(question: string, lastId?: string): string[] {
   return [...new Set([who, ...picked])].slice(0, 4).map((t) => t.fact ?? t.say.replace(/\n• /g, " ").replace(/\n/g, " "));
 }
 
-export const STARTERS = ["What does Guru do?", "Show me his AI projects", "What are his skills?", "Is he available for work?"];
+export const STARTERS = ["What does Guru do?", "Show me his AI projects", "What are his skills?", "Is he open to internships?"];

@@ -283,7 +283,7 @@ bindHovers();
 
 /* ---------- Flip calendar: skills on an endless desk-calendar flip ---------- */
 (function flipCalendar(){
-  const SKILLS = ['Web Developer', 'AI Developer', 'ML Developer', 'UI/UX Designer', 'Graphic Designer'];
+  const SKILLS = ['Web Development', 'AI Development', 'ML Development', 'UI/UX Design', 'Graphic Design'];
   const HOLD = 1700, FLIP = 1250;
   const cal = $('#cal'); if (!cal) return;
   const body = $('.cal__body', cal), leaf = $('.cal__leaf', cal);
