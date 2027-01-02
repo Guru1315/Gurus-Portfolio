@@ -68,6 +68,16 @@ export const site: SiteContent = {
       ],
     },
     {
+      year: "2026",
+      when: "Jan 2026 — Mar 2026",
+      title: "Web development intern",
+      org: "Rinex",
+      points: [
+        "Completed a two-month web development internship program, alongside my work on college websites at Saveetha.",
+        "The certificate hangs with the others on my Certificates page.",
+      ],
+    },
+    {
       year: "2025",
       when: "Sep 2025 — Dec 2025",
       title: "UI/UX designer",

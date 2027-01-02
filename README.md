@@ -43,7 +43,7 @@ Five doors, one per skill. Hover and a door cracks open; click and it swings ope
 Each project sits on a device mock-up (laptop, phone or monitor) with a short write-up, tags and, where it's live, a link to visit it.
 
 ### 🕰️ My story
-"Let's go back in time": a scrolling timeline, from today back to the start, covering Google Developers Group On Campus, my AI internship at Incode Vision, earlier roles, study and cricket.
+"Let's go back in time": a scrolling timeline, from today back to the start, covering Google Developers Group On Campus, my internships at Incode Vision (AI) and Rinex (web development), earlier roles, study and cricket.
 
 ### 🃏 3D ability card
 A collectible-style card of my skills at [`/ability-card`](https://www.gurucharan.me/ability-card), rendered in WebGL with Three.js. Hover to tilt it, drag to rotate it, double-click to flip it. On devices that can't run it smoothly, a lighter CSS version of the card is shown instead.

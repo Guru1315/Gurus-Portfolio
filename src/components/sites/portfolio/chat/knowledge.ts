@@ -114,8 +114,9 @@ const WRITTEN: Topic[] = [
   {
     id: "experience",
     keys: "experience worked career history company companies past previous employment professional internships intern roles jobs",
-    say: "Guru's experience so far:\n• AI intern, Incode Vision (Sep to Oct 2026)\n• Web developer, Saveetha School of Engineering (Jan to Jun 2026)\n• UI/UX designer, Quicko (Sep to Dec 2025)\nHe has also been a member of Google Developers Group On Campus since November 2026.",
-    fact: "Experience: AI intern at Incode Vision (Sep to Oct 2026), web developer at Saveetha School of Engineering (Jan to Jun 2026), UI/UX designer at Quicko (Sep to Dec 2025), member of Google Developers Group On Campus since Nov 2026.",
+    asks: /^(?!.*\b(look|looking|want|open|seek|seeking|offer)\b).*\b(where|what|which|how many)\b.*\bintern/i,
+    say: "Guru's experience so far:\n• AI intern, Incode Vision (Sep to Oct 2026)\n• Web developer, Saveetha School of Engineering (Jan to Jun 2026)\n• Web development intern, Rinex (Jan to Mar 2026)\n• UI/UX designer, Quicko (Sep to Dec 2025)\nHe has also been a member of Google Developers Group On Campus since November 2026.",
+    fact: "Experience: AI intern at Incode Vision (Sep to Oct 2026), web developer at Saveetha School of Engineering (Jan to Jun 2026), web development intern at Rinex (Jan to Mar 2026), UI/UX designer at Quicko (Sep to Dec 2025), member of Google Developers Group On Campus since Nov 2026.",
     actions: [STORY, { label: "Résumé", href: "/Guru-Charan-Resume.pdf" }],
   },
   {
@@ -123,6 +124,12 @@ const WRITTEN: Topic[] = [
     keys: "incode vision intern internship artificial intelligence",
     say: "Guru was an Artificial Intelligence intern at Incode Vision (online) from September to October 2026. He built Gemini-powered chatbots in Python, using prompt engineering and model integration on real-world problems.",
     actions: [STORY],
+  },
+  {
+    id: "rinex",
+    keys: "rinex web development intern internship",
+    say: "Guru completed Rinex's two-month web development internship program, from 5 January to 4 March 2026. The certificate is on his Certificates page.",
+    actions: [{ label: "See his certificates", href: "/certifications" }, STORY],
   },
   {
     id: "quicko",
@@ -210,7 +217,7 @@ const WRITTEN: Topic[] = [
   },
   {
     id: "certificates",
-    keys: "certificate certificates certification certifications certified credential credentials badge badges course courses coursera academy openlearn skillcourse rinex achievement achievements verify proof",
+    keys: "certificate certificates certification certifications certified credential credentials badge badges course courses coursera academy openlearn skillcourse achievement achievements verify proof",
     asks: /\bcertif(y|ied|icates?|ications?)\b/i,
     say: `Guru has ${CERTS.length} certificates:\n${CERTS.map((c) => `• ${c.title}, ${c.by} (${c.date})`).join("\n")}`,
     fact: `Guru's certificates: ${list(CERTS.map((c) => `${c.title} from ${c.by}`))}.`,
