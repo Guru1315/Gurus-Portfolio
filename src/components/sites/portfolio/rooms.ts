@@ -422,6 +422,6 @@ export const CERTIFICATIONS: RoomInfo = {
   colour: "#8a6a3a",
   device: "line",
   blurb:
-    "Internships and courses I've finished. Tap a certificate to see it up close, or press Verify to check it with the people who issued it.",
+    "Internships and courses I've finished. Pull one and let it swing, tap it to see it up close, or press Verify to check it with the people who issued it.",
   projects: [],
 };

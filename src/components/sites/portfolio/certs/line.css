@@ -1,10 +1,12 @@
 /* /certifications: certificates pegged to a rope, in the same wall, brass and wood as the rest of the site. */
 .intro.intro--certs h1{white-space:normal;max-width:9em;font-size:clamp(34px,7.2vw,92px);line-height:1}
+.certs-in{overflow-x:clip}
 .certs{position:relative;max-width:112rem;margin:0 auto;padding:10px max(26px,4vw) clamp(70px,9vw,130px);--wood:#c8955b;--rope:#c99a5f;--rope-lo:#7b522c;--rope-hi:#efd09d}
 /* lamplight on the wall behind the line */
-.certs::before{content:"";position:absolute;inset:-120px 0 auto;height:620px;z-index:-1;pointer-events:none;background:radial-gradient(46% 62% at 50% 38%,rgba(255,251,244,.95),transparent)}
-html[data-mode="dark"] .certs::before{background:radial-gradient(46% 62% at 50% 38%,rgba(226,164,108,.13),transparent)}
+.certs::before{content:"";position:absolute;inset:-190px 0 auto;height:780px;z-index:-1;pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgba(255,251,244,.95),transparent)}
+html[data-mode="dark"] .certs::before{background:radial-gradient(50% 50% at 50% 50%,rgba(226,164,108,.13),transparent)}
 .certs__line{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));row-gap:clamp(44px,5vw,76px);list-style:none;margin:0;padding:0;--cols:1}
+.certs__wall{position:relative}
 .cert{position:relative;container-type:inline-size;min-width:0;--y:var(--y-p)}
 
 .rope{position:absolute;left:0;top:0;width:100%;height:64px;overflow:visible;z-index:1;pointer-events:none;filter:drop-shadow(0 7px 5px rgba(26,24,24,.2))}
@@ -13,6 +15,11 @@ html[data-mode="dark"] .certs::before{background:radial-gradient(46% 62% at 50% 
 .rope__body{stroke:var(--rope);stroke-width:5.6px}
 .rope__twist{stroke:var(--rope-hi);stroke-width:4px;stroke-dasharray:3.5 6.5;opacity:.85}
 .rope .on-d,.rope .on-t{display:none}
+/* the same rope in one piece, once it can move (rope.ts) */
+.ropes{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ropes path{fill:none;stroke-linejoin:round}
+.rope__shade{stroke:rgba(26,24,24,.13);stroke-width:8px;transform:translate(1px,9px)}
+.is-live .rope{display:none}.is-live .ropes{will-change:transform}
 /* a brass ring screwed to the wall at each end of a rope */
 .hook{display:none;position:absolute;top:-6px;width:26px;height:26px;border-radius:50%;z-index:2;background:radial-gradient(circle at 50% 50%,#3d2a14 0 21%,transparent 23%),radial-gradient(circle at 36% 30%,#fff3cf 0,#e1c07a 22%,#b08a43 52%,#6d4f20 100%);box-shadow:0 5px 9px rgba(0,0,0,.3),inset 0 0 0 1px rgba(80,55,20,.35)}
 .hook--l{left:-13px}.hook--r{right:-13px}
@@ -26,17 +33,33 @@ html[data-mode="dark"] .certs::before{background:radial-gradient(46% 62% at 50% 
 .cert__peg{position:absolute;left:50%;top:0;z-index:2;width:15px;height:42px;margin-left:-7.5px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#b98d5c,#dcb886 45%,#a5794a);box-shadow:0 3px 5px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.08)}
 .cert__peg::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(70,42,14,.35)}
 .cert__peg::after{content:"";position:absolute;left:-1px;right:-1px;top:16px;height:4px;border-radius:2px;background:linear-gradient(180deg,#d8d4ce,#85807a);box-shadow:0 1px 1px rgba(0,0,0,.3)}
-.cert--free .cert__peg{position:relative;left:auto;margin:0}
 /* paper: wide certificates fill their place, tall ones keep the same height */
 .cert__paper{display:block;width:min(92cqi,calc(70cqi * var(--ar)));margin-top:27px;padding:clamp(4px,1.6cqi,7px);border:0;border-radius:2px;background:#fdfcfa;cursor:zoom-in;
   box-shadow:0 1px 1px rgba(0,0,0,.12),0 22px 34px -18px rgba(26,24,24,.5),0 44px 70px -40px rgba(26,24,24,.4);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease}
 .cert__paper img{display:block;width:100%;height:auto}
 html[data-mode="dark"] .cert__paper{filter:brightness(.93);box-shadow:0 1px 1px rgba(0,0,0,.4),0 26px 40px -18px rgba(0,0,0,.85)}
-@media (hover:hover){.cert__paper:hover{transform:scale(1.035);box-shadow:0 1px 1px rgba(0,0,0,.12),0 34px 50px -20px rgba(26,24,24,.55),0 60px 90px -44px rgba(26,24,24,.45)}}
+@media (hover:hover){.certs:not(.is-live) .cert__paper:hover{transform:scale(1.035);box-shadow:0 1px 1px rgba(0,0,0,.12),0 34px 50px -20px rgba(26,24,24,.55),0 60px 90px -44px rgba(26,24,24,.45)}}
 .cert__paper:focus-visible{outline:3px solid #a4552c;outline-offset:4px}
 
+/* moving: the sheet is drawn in strips that slide against each other, over a shadow of its own */
+.cert__shade,.cert__strips{display:none}
+.is-live .cert__hang{animation-name:cert-in}
+.is-live .cert__swing{transform-origin:50% 15px;will-change:transform}
+.is-live .cert__paper{position:relative;padding:clamp(4px,1.6cqi,7px);cursor:grab;transition:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.is-live .cert__peg{cursor:grab;touch-action:pan-y}
+.cert__paper.is-cut{background:none;box-shadow:none!important;filter:none!important}
+.is-cut img{visibility:hidden}
+.is-cut .cert__shade{display:block;position:absolute;inset:0;border-radius:2px;transform-origin:0 0;box-shadow:0 1px 2px rgba(0,0,0,.14),0 22px 34px -18px rgba(26,24,24,.5),0 44px 70px -40px rgba(26,24,24,.4)}
+html[data-mode="dark"] .is-cut .cert__shade{box-shadow:0 1px 2px rgba(0,0,0,.4),0 26px 40px -18px rgba(0,0,0,.85)}
+.is-cut .cert__strips{display:block;position:absolute;inset:0}
+html[data-mode="dark"] .cert__strips{filter:brightness(.93)}
+.cert__strip{position:absolute;left:0;width:100%;background-color:#fdfcfa;background-repeat:no-repeat;transform-origin:0 0;will-change:transform}
+.cert.is-held{z-index:6}
+.is-near{cursor:grab}
+.is-pulling,.is-pulling *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+
 .cert__about{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-top:20px;padding:0 6cqi;text-align:center}
-.cert__about h2{max-width:19em;font-size:17px;font-weight:620;line-height:1.28;letter-spacing:-.012em;text-wrap:balance}
+.cert__about :is(h2,h3){max-width:19em;font-size:17px;font-weight:620;line-height:1.28;letter-spacing:-.012em;text-wrap:balance}
 .cert__about p{margin-top:5px;font-size:14px;line-height:1.4;color:rgba(var(--fg-rgb),.7)}
 .cert__about .cert__when{margin-top:1px}
 .cert__verify{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:#8a4320;transition:background .2s ease}
@@ -63,6 +86,19 @@ html[data-mode="dark"] .cert__verify{color:#e8a47f}
   .cert__paper{width:min(88cqi,calc(68cqi * var(--ar)))}
   .cert__hang{min-height:calc(69cqi + 60px)}
 }
+
+/* under My story on the home page */
+.certs-home{position:relative;z-index:1;padding-top:clamp(88px,8vw,128px);background:var(--background);border-top:1px solid rgba(var(--fg-rgb),.1)}
+.certs-home__p{max-width:32em;margin-top:1rem;font-size:1.0625rem;line-height:1.55;color:rgba(var(--fg-rgb),.72)}
+.certs-home .certs{max-width:var(--container-shell);padding-top:clamp(36px,4.5vw,64px);padding-bottom:0}
+.certs-home__all{display:flex;justify-content:center;padding-top:clamp(40px,4.5vw,64px);padding-bottom:calc(clamp(56px,6vw,96px) + 32px)}   /* the footer slides over the last 32px */
+.certs-home__all a{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--foreground);color:var(--background);font-size:15px;font-weight:600;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.certs-home__all svg{width:17px;height:17px}
+@media (hover:hover){.certs-home__all a:hover{transform:translateY(-2px)}}
+@media (max-width:619.98px){.certs-home .cert:nth-child(n+5){display:none}}
+@media (min-width:1024px){.certs-home .certs{padding-inline:var(--gut-lg)}}
+html.rn-lock{overflow:hidden}
+html.rn-lock .gcc{visibility:hidden}
 
 /* the viewer: the design room's, with a way to check the certificate */
 .certv{animation:certv-in .3s ease}

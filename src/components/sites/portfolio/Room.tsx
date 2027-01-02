@@ -11,6 +11,7 @@ import { Install } from "./install/Install";
 import { CERTIFICATIONS, ROOMS, type RoomInfo, type World } from "./rooms";
 import { bindSoundButtons, tapSounds } from "./sfx";
 import "./room.css";
+import "./lightbox.css";
 
 const ARROW = (
   <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -128,7 +128,7 @@ function closeLayer(el, after){
   setTimeout(() => { el.hidden = true; el.classList.remove('closing'); startScroll(); after?.(); }, 460);
 }
 // nav menu
-const NAV = [['Home','home'],['Web Development',0],['AI Project Development',1],['ML Development',2],['UI/UX Design',3],['Graphic Design',4],['My story','about'],['Certificates','/certifications'],['Contact',null]];
+const NAV = [['Home','home'],['Web Development',0],['AI Project Development',1],['ML Development',2],['UI/UX Design',3],['Graphic Design',4],['My story','about'],['Certificates','certificates'],['Contact',null]];
 const navm = $('#navm');
 $('#navList').innerHTML = NAV.map(([l, id], i) =>
   `<li><button class="navm__item" style="--d:${i * 45 + 80}ms" data-i="${i}"><small>0${i + 1}</small><span>${l}</span></button></li>`).join('');
@@ -139,7 +139,6 @@ $('#navClose').addEventListener('click', closeNav);
 $('#navList').addEventListener('click', e => {
   const b = e.target.closest('.navm__item'); if (!b) return;
   const id = NAV[+b.dataset.i][1];
-  if (typeof id === 'string' && id[0] === '/') { location.href = id; return; }
   closeNav(() => typeof id === 'number' ? window.openDoor?.(id) : id ? scrollToId(id) : openModal());
 });
 $('#navStart').addEventListener('click', () => closeNav(() => openModal()));
@@ -1409,7 +1408,7 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
 (() => {
   if (!true || location.protocol === 'file:') return;
   const dir = location.pathname.replace(/[^/]*$/, '');            // where the site lives (root or a subfolder)
-  const ROUTE = { home: 'home', works: 'work', about: 'my-story' };
+  const ROUTE = { home: 'home', works: 'work', about: 'my-story', certificates: 'certifications' };   // the last has a page of its own, which a reload opens
   let cur = '';
   const set = name => {
     if (name === cur || (history.state && history.state.wall)) return;   // never while a door's page is open
@@ -1419,9 +1418,9 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
   const first = location.hash === '#about' ? 'about' : location.hash === '#works' ? 'works' : 'home';
   addEventListener('intro:ready', () => {
     set(first);
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(e.target.id === 'works' ? 'works' : e.target.id === 'about' ? 'about' : 'home'); }),
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(ROUTE[e.target.id] ? e.target.id : 'home'); }),
       { rootMargin: '-45% 0px -45% 0px' });
-    ['home', 'works', 'about'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+    ['home', 'works', 'about', 'certificates'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
   }, { once: true });
 })();
 

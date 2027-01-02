@@ -58,9 +58,9 @@ A small robot sits in the corner of the home page and every room. It blinks, wat
 - **Qwen for the rest.** Anything else goes to Qwen, an AI model running on my own laptop, which may use only facts from this site. When the laptop is off, the chat still answers the common questions.
 
 ### 📜 Certificates on a line
-Every certificate has a place at [`/certifications`](https://www.gurucharan.me/certifications), pegged to a rope and swaying a little.
+Every certificate has a place at [`/certifications`](https://www.gurucharan.me/certifications), pegged to a rope, and the first eight also hang under "My story" on the home page. The ropes stretch and the sheets bend: pull one, fling it, or brush past with the mouse and the whole line moves.
 
-<img src="docs/readme/certificates.jpg" width="100%" alt="The Achievements and Certifications page: two ropes with brass rings, and eight certificates hanging from them on wooden pegs, each with its name, issuer and date"/>
+<img src="docs/readme/certificates.jpg" width="100%" alt="The Achievements and Certifications page: ropes with brass rings, and certificates hanging from them on wooden pegs, each with its name, issuer and date"/>
 
 - **Up close.** Tap one to open it large, then step through the rest with the arrow keys or a swipe.
 - **Checkable.** Certificates with a public record have a Verify link to the issuer's own page.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { CertsLive } from "./certs/Certs";
 import { Chat } from "./chat/Chat";
 import { enquiriesDb, site } from "./content";
 import { Install } from "./install/Install";
@@ -25,6 +26,7 @@ export function PortfolioPage() {
   return (
     <>
       <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} />
+      <CertsLive />
       <Chat />
       <Install />
     </>

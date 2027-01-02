@@ -217,9 +217,9 @@ const WRITTEN: Topic[] = [
   },
   {
     id: "certificates",
-    keys: "certificate certificates certification certifications certified credential credentials badge badges course courses coursera academy openlearn skillcourse achievement achievements verify proof",
+    keys: "certificate certificates certification certifications certified credential credentials badge badges course courses coursera academy openlearn skillcourse nasa wadhwani freeacademy achievement achievements verify proof",
     asks: /\bcertif(y|ied|icates?|ications?)\b/i,
-    say: `Guru has ${CERTS.length} certificates:\n${CERTS.map((c) => `• ${c.title}, ${c.by} (${c.date})`).join("\n")}`,
+    say: `Guru has ${CERTS.length} certificates, including:\n${CERTS.slice(0, 9).map((c) => `• ${c.title}, ${c.by} (${c.date})`).join("\n")}\nThe rest are on his Certificates page.`,
     fact: `Guru's certificates: ${list(CERTS.map((c) => `${c.title} from ${c.by}`))}.`,
     actions: [{ label: "See his certificates", href: "/certifications" }],
   },
